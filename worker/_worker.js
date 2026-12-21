@@ -266,7 +266,7 @@ async function stat(req, env, ctx, url){
   if (req.method !== "GET" && req.method !== "HEAD") return new Response("İzin verilmiyor", {status:405});
   let path = url.pathname;
   if (path === "/" || path === "/index.html") path = "/index.html";
-  else if (path === "/admin" || path === "/admin/" || path === "/admin/index.html"){ if (path === "/admin") return new Response(null, {status:301, headers:{location:"/admin/"}}); path = "/admin/index.html" }
+  else if (path === "/admin" || path === "/admin/" || path === "/admin/index.html") path = "/admin/index.html"; // yönlendirme yok: Netlify ön yüzünde döngü olmasın
   if (!ALLOW.test(path)) return notFound();
   const r = await upstream(env, path, ctx);
   if (!r) return path === "/index.html" ? new Response("Site geçici olarak yüklenemedi, lütfen biraz sonra tekrar deneyin.", {status:503, headers:{"content-type":"text/plain; charset=utf-8"}}) : notFound();
