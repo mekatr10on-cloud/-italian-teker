@@ -1,8 +1,9 @@
 /* Italian Tekeri – Cloudflare sunucusu (Pages _worker.js)
    Bağlantılar (Cloudflare'de ayarlı):
      DB         : D1 veritabanı
-     SRC        : site dosyalarının kaynağı (GitHub/jsDelivr, sabit commit)
-     SRC2       : yedek kaynak (raw.githubusercontent)
+     SRC        : site dosyalarının kaynağı, {v} yerine commit gelir (jsDelivr)
+     SRC2       : yedek kaynak (raw.githubusercontent), {v} yerine commit gelir
+     VER        : varsayılan commit; veritabanındaki kv.ver varsa o kullanılır
      SETUP_CODE : admin panelinde ilk şifreyi belirlemek için kurulum kodu (gizli)
 */
 const VERSION = "1";
@@ -234,12 +235,21 @@ async function upImg(req, env, ctx, url){
 
 /* ---------- statik dosyalar ---------- */
 const ALLOW = /^\/(index\.html|app\.js|data\.js|admin\/index\.html|admin\/admin\.js|img\/[a-z0-9-]+\.(jpg|png|webp|svg)|fonts\/[a-z0-9-]+\.woff2|robots\.txt)$/;
+let verCache = null;
+async function siteVer(env){
+  if (verCache && Date.now() - verCache.t < 30000) return verCache.v;
+  let v = null;
+  try{ await init(env); v = await kget(env, "ver") }catch(e){}
+  v = v || env.VER || "dev";
+  verCache = {t:Date.now(), v};
+  return v;
+}
 async function upstream(env, path, ctx){
-  const ver = env.VER || "dev";
+  const ver = await siteVer(env);
   const cache = caches.default, key = new Request("https://it-cache.invalid/" + ver + path);
   let r = await cache.match(key);
   if (r) return r;
-  for (const base of [env.SRC, env.SRC2].filter(Boolean)){
+  for (const base of [env.SRC, env.SRC2].filter(Boolean).map(s => s.replace("{v}", ver))){
     try{
       const u = await fetch(base.replace(/\/$/, "") + path, {cf:{cacheTtl:86400, cacheEverything:true}});
       if (u.ok){
@@ -260,7 +270,7 @@ async function stat(req, env, ctx, url){
   if (!ALLOW.test(path)) return notFound();
   const r = await upstream(env, path, ctx);
   if (!r) return path === "/index.html" ? new Response("Site geçici olarak yüklenemedi, lütfen biraz sonra tekrar deneyin.", {status:503, headers:{"content-type":"text/plain; charset=utf-8"}}) : notFound();
-  const ext = path.split(".").pop(), ver = (env.VER || "dev").slice(0, 10);
+  const ext = path.split(".").pop(), ver = (await siteVer(env)).slice(0, 10);
   if (ext === "html"){
     let html = await r.text();
     html = html.replace(/(src|href)="(app\.js|data\.js|admin\.js)"/g, `$1="$2?v=${ver}"`);

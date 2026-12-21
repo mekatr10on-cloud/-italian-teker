@@ -79,7 +79,8 @@ body{transition:background-color .25s,color .25s}
 
 .promo a.pm-n{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:800;padding:4px 2px}
 .promo a.pm-n .ico{width:15px;height:15px}
-.badge.bb{font-size:clamp(15px,4.2vw,24px);white-space:nowrap;padding:7px 4px 5px;background:var(--red);color:#fff;left:6px;right:6px;top:auto;bottom:8px;text-align:center;border-radius:10px}
+.badge.bb{font-size:16px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:clip;padding:6px 2px 4px;background:var(--red);color:#fff;left:6px;right:6px;top:auto;bottom:8px;text-align:center;border-radius:10px}
+@media(min-width:640px){.badge.bb{font-size:22px;padding:7px 4px 5px}}
 .slide h2.cm2{font-size:clamp(46px,11vw,84px);color:var(--yellow);line-height:.9}
 .ctoast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:120;background:#1a1410;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:.25s;pointer-events:none;text-align:center;max-width:calc(100% - 32px)}
 .ctoast.on{opacity:1;transform:translate(-50%,0)}
