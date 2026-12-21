@@ -1,0 +1,4 @@
+# Italian Tekeri: Türkiye'den erişim için Netlify ön yüzü.
+# Tüm istekler Cloudflare'deki asıl siteye (veritabanı, admin, siparişler) aktarılır.
+/admin    /admin/    301!
+/*        https://italiantekeri.pages.dev/:splat    200!
