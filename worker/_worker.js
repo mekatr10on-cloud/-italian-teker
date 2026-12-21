@@ -14,7 +14,7 @@ const enc = new TextEncoder();
 
 const json = (o, status = 200, h = {}) => new Response(JSON.stringify(o), {status, headers:{"content-type":"application/json; charset=utf-8", "cache-control":"no-store", ...SEC, ...h}});
 const err = (m, status = 400) => json({error:m}, status);
-const ipOf = req => req.headers.get("cf-connecting-ip") || "0";
+const ipOf = req => (req.headers.get("x-nf-client-connection-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || req.headers.get("cf-connecting-ip") || "0").slice(0, 64);
 const str = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, n);
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 const rnd = n => hex(crypto.getRandomValues(new Uint8Array(n)));
@@ -116,7 +116,7 @@ async function api(req, env, ctx, url){
 
   if (p === "/api/order" && m === "POST"){
     if (+(req.headers.get("content-length") || 0) > 40000) return err("Sipariş çok büyük.", 413);
-    if (await limited(env, ip, "order", 12, 600000)) return err("Çok fazla deneme, biraz sonra tekrar deneyin.", 429);
+    if (await limited(env, ip, "order", 40, 600000)) return err("Çok fazla deneme, biraz sonra tekrar deneyin.", 429);
     let b; try{ b = await req.json() }catch(e){ return err("Geçersiz istek.") }
     const o = cleanOrder(b);
     if (!o.items.length) return err("Sepet boş.");
@@ -266,7 +266,7 @@ async function stat(req, env, ctx, url){
   if (req.method !== "GET" && req.method !== "HEAD") return new Response("İzin verilmiyor", {status:405});
   let path = url.pathname;
   if (path === "/" || path === "/index.html") path = "/index.html";
-  else if (path === "/admin" || path === "/admin/" || path === "/admin/index.html"){ if (path === "/admin") return Response.redirect(url.origin + "/admin/", 301); path = "/admin/index.html" }
+  else if (path === "/admin" || path === "/admin/" || path === "/admin/index.html"){ if (path === "/admin") return new Response(null, {status:301, headers:{location:"/admin/"}}); path = "/admin/index.html" }
   if (!ALLOW.test(path)) return notFound();
   const r = await upstream(env, path, ctx);
   if (!r) return path === "/index.html" ? new Response("Site geçici olarak yüklenemedi, lütfen biraz sonra tekrar deneyin.", {status:503, headers:{"content-type":"text/plain; charset=utf-8"}}) : notFound();
