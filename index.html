@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Italian Tekeri | Online Pizza Siparişi</title>
+<meta name="claude:search" content="Italian Tekeri pizzacısının online sipariş sitesi. Ziyaretçi kampanyaları ve pizzaları fotoğraflı kartlardan seçer, boy ve ekstra sos belirleyip sepete ekler, siparişini WhatsApp mesajı olarak gönderir. Kırmızı beyaz, büyük ürün fotoğraflı, pizza zinciri sitesi görünümünde.">
+<meta name="description" content="Italian Tekeri: cazip, klasik ve gurme pizzalar 3 boyda, kampanyalı Teker Menüler, aparatifler ve içecekler. Sepetini oluştur, siparişini WhatsApp'tan gönder.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Italian Tekeri | Online Pizza Siparişi">
+<meta property="og:description" content="Italian Tekeri, Buca / İzmir. Teker menüler, cazip, klasik ve gurme tekerler. Menüden seç, sepete ekle, siparişini WhatsApp'tan gönder.">
+<meta name="theme-color" content="#D62329">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23D62329'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23FFC531'/%3E%3Cpath d='M32 10v44M10 32h44M16.4 16.4l31.2 31.2M47.6 16.4 16.4 47.6' stroke='%23D62329' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Italian Tekeri","servesCuisine":["Pizza","Fast Food"],"telephone":"+90 232 503 01 30","address":{"@type":"PostalAddress","streetAddress":"Adatepe Mah. 65 Sok. No:1/A","addressLocality":"Buca","addressRegion":"İzmir","addressCountry":"TR"},"openingHours":"Mo-Su 12:00-24:00","sameAs":["https://www.instagram.com/italiantekeri/"],"hasMenu":"#menu"}</script>
+<script>try{var t=localStorage.getItem("it_theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}</script>
+<style>
+@font-face{font-family:"Barlow C";src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow C";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow C";src:url(fonts/barlow-condensed-latin-ext-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow C";src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;--red:#D62329;--red-d:#B3161C;--ink:#161616;--muted:#6A6560;--bg:#F5F3EF;--card:#fff;--line:#E8E3DC;--dark:#141414;--surface:#fff;--tint:#fcefee;--surface2:#fff;--yellow:#FFC531;--green:#1DAA52;--wa:#25D366;--r:16px;--sh:0 1px 2px rgba(20,14,8,.06),0 6px 20px rgba(20,14,8,.06);--sh2:0 2px 4px rgba(20,14,8,.08),0 14px 34px rgba(20,14,8,.12);--hd:"Barlow C","Arial Narrow",Impact,sans-serif;--ease:cubic-bezier(.2,.75,.2,1);--head:64px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--hd);font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0}
+p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .15s var(--ease),background-color .15s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-yel{background:var(--yellow);color:#1b1205}.btn-yel:hover{background:#ffd255}
+.btn-line{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);color:#fff}.btn-line:hover{box-shadow:inset 0 0 0 2px #fff;background:rgba(255,255,255,.08)}
+.ico{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+html.dark{color-scheme:dark;--bg:#121110;--card:#1c1a18;--surface:#1c1a18;--surface2:#2a2623;--tint:#2c1b1b;--ink:#ece7e1;--muted:#a39b92;--line:#2e2a26;--red:#e0353b;--red-d:#c4252b;--sh:0 1px 2px rgba(0,0,0,.35);--sh2:0 12px 30px rgba(0,0,0,.45)}
+html.dark .foot{background:#0b0a09}
+html.dark .how .box{background:#1c1a18}
+html.dark .seg input:checked+span{background:var(--surface2)}
+html.dark .card .im img,html.dark .banner img{filter:brightness(.92)}
+html.dark .logo small i:nth-child(2){background:#d9d4cc}
+.thm{width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;flex:none;transition:background-color .15s,transform .2s var(--ease)}
+.thm:hover{background:var(--tint)}
+.thm:active{transform:rotate(-20deg) scale(.92)}
+.thm .sun{display:none}html.dark .thm .sun{display:block}html.dark .thm .moon{display:none}
+body{transition:background-color .25s,color .25s}
+
+
+
+.promo .pm-c{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.promo .pm-n{font-weight:800;letter-spacing:.02em}
+.promo .pbtn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;text-decoration:none;font-weight:800;font-size:13px}
+.promo .pbtn .ico{width:15px;height:15px}
+.promo .wa-b{background:#25D366;color:#063d1c}
+@media(max-width:700px){.promo .pm-t,.promo .dot{display:none!important}.promo .wrap{min-height:40px;padding-top:4px;padding-bottom:4px;flex-wrap:nowrap}.promo .pm-c{flex-wrap:nowrap;gap:10px}.promo .pbtn{min-height:28px;font-size:12.5px;padding:0 11px}}
+/* cilalama */
+.card .im{background:linear-gradient(100deg,var(--line) 30%,var(--surface) 50%,var(--line) 70%) 0 0/300% 100%;animation:shim 1.4s linear infinite}
+@keyframes shim{to{background-position:-150% 0}}
+.card .im img{opacity:0;transition:opacity .45s ease,transform .5s var(--ease)}
+.card .im img.ld{opacity:1}
+.card .im:has(img.ld){animation:none;background:var(--line)}
+.rv{opacity:0;transform:translateY(18px)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--dl,0ms)}
+.fly{position:fixed;z-index:95;width:64px;height:64px;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:transform .7s cubic-bezier(.45,-.25,.55,1),opacity .7s ease}
+.sz-dot{display:inline-block;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c25a,#e08c2c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.08);flex:none}
+.opt span.withdot{flex-direction:row;align-items:center;gap:12px;justify-content:flex-start}
+.opt span.tx{display:flex;flex-direction:column;justify-content:center;box-shadow:none!important;padding:0;min-height:0;background:none!important;border-radius:0}
+[hidden]{display:none!important}
+.mbar .cart .c:empty,.mbar .cart .c.z{display:none}
+.grab{display:none}
+@media(max-width:899px){.grab{display:block;position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.85);z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.25)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.card .im img{opacity:1}}
+
+.promo a.pm-n{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:800;padding:4px 2px}
+.promo a.pm-n .ico{width:15px;height:15px}
+.badge.bb{font-size:clamp(15px,4.2vw,24px);white-space:nowrap;padding:7px 4px 5px;background:var(--red);color:#fff;left:6px;right:6px;top:auto;bottom:8px;text-align:center;border-radius:10px}
+.slide h2.cm2{font-size:clamp(46px,11vw,84px);color:var(--yellow);line-height:.9}
+.ctoast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:120;background:#1a1410;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:.25s;pointer-events:none;text-align:center;max-width:calc(100% - 32px)}
+.ctoast.on{opacity:1;transform:translate(-50%,0)}
+#g-firsat .ds{-webkit-line-clamp:unset;display:block;overflow:visible}
+.promo .call-b{background:#fff;color:var(--red);font-weight:700}
+.promo .call-b b{font-weight:800;padding-right:5px;margin-right:1px;border-right:1px solid rgba(214,35,41,.3)}
+.promo .wa-s{display:none}
+.promo .pbtn{white-space:nowrap}
+@media(max-width:345px){.promo .pbtn{font-size:11.5px;padding:0 9px}.promo .pm-c{gap:6px}}
+@media(max-width:430px){.promo .wa-l{display:none}.promo .wa-s{display:inline}.promo .pm-c{gap:8px}}
+.card .only{font-size:12.5px;font-weight:800;color:var(--red);background:var(--tint);padding:7px 10px;border-radius:999px;white-space:nowrap}
+.fr-card{cursor:default}
+.foot .hrs{display:inline-flex;align-items:center;gap:10px}
+
+/* v6: durum, tükendi, uyarı */
+.status{background:#FFF4D6;color:#4a3200;font-size:14px;line-height:1.45;padding:10px 16px;text-align:center}
+.status b{font-weight:800}
+html.dark .status{background:#3a2c08;color:#ffe7a6}
+.warn{background:#FFF4D6;color:#5a3d00;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;font-weight:600;margin:10px 0 4px}
+html.dark .warn{background:#3a2c08;color:#ffe7a6}
+.card.is-out .im img{filter:grayscale(1);opacity:.55}
+.card.is-out{cursor:default}
+.card.is-out .price{opacity:.5}
+.badge.so{background:#1b1b1b!important;color:#fff!important}
+.li.is-out b{opacity:.5}
+.pill.off{background:var(--bg);color:var(--muted);cursor:default;box-shadow:none}
+.seg.one{grid-template-columns:1fr}
+button.wa{width:100%;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16.5px}
+button.wa:disabled,.btn:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.4)}
+.slider.one .sl-nav,.slider.one .sl-arr{display:none}
+.foot .hrs{flex-wrap:wrap}
+.foot .hrs .op{font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.12);color:#ffb4b4}
+.foot .hrs .op.on{color:#8ff0b0}
+[hidden]{display:none!important}
+.drawer{max-height:100dvh}
+.db{-webkit-overflow-scrolling:touch}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.5"/></g></symbol>
+  <symbol id="i-slice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22 3 5.5A17 17 0 0 1 21 5.5L12 22Z"/><path d="M4.6 8.4a14 14 0 0 1 14.8 0"/></g><circle cx="10" cy="12" r="1.4" fill="currentColor"/><circle cx="14" cy="11" r="1.4" fill="currentColor"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Zm3.5 0V6.5a3.5 3.5 0 0 1 7 0V8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.78 2.78 0 0 0-.87 2.07 4.82 4.82 0 0 0 1.01 2.56 11.03 11.03 0 0 0 4.22 3.73c1.57.68 2.19.74 2.98.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></symbol>
+  <symbol id="i-scooter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-8h3l2 5M13 9h-3M4 11h5"/></g></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></g></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v10h16V10M3 10l2-6h14l2 6Z"/><path d="M10 20v-5h4v5"/></g></symbol>
+  <symbol id="i-mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#D62329"/><circle cx="32" cy="32" r="23" fill="#FFC531"/><circle cx="32" cy="32" r="23" fill="none" stroke="#E79A2B" stroke-width="3"/><path d="M32 9v46M9 32h46M15.7 15.7l32.6 32.6M48.3 15.7 15.7 48.3" stroke="#D62329" stroke-width="2.6"/><circle cx="23" cy="24" r="3.4" fill="#B3161C"/><circle cx="41" cy="27" r="3.4" fill="#B3161C"/><circle cx="27" cy="41" r="3.4" fill="#B3161C"/><circle cx="40" cy="40" r="2.6" fill="#1DAA52"/></symbol>
+</svg>
+
+<!-- Üst şerit + başlık -->
+<style>
+.promo{background:var(--red);color:#fff;font-size:13.5px;font-weight:600}
+.promo .wrap{display:flex;align-items:center;justify-content:center;gap:8px 28px;min-height:36px;flex-wrap:wrap;text-align:center;padding-top:6px;padding-bottom:6px}
+.promo a{text-decoration:underline;text-underline-offset:3px}
+.promo .dot{width:5px;height:5px;border-radius:50%;background:var(--yellow);display:none}
+@media(max-width:700px){.promo .wrap>span:first-child{display:none}}
+.hdr{position:sticky;top:0;z-index:50;background:var(--surface);box-shadow:0 1px 0 var(--line);transition:box-shadow .2s}
+.hdr.sc{box-shadow:0 6px 24px rgba(20,14,8,.1)}
+.hdr .wrap{transition:height .25s var(--ease)}
+.hdr.sc .wrap{height:60px}
+.hdr.sc .logo svg{width:36px;height:36px}
+.srch-d{display:none}
+@media(min-width:900px){.srch-d{display:grid}}
+.hdr .wrap{display:flex;align-items:center;gap:12px;height:68px}
+@media(min-width:1000px){.hdr .wrap{gap:18px}}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo svg{width:42px;height:42px;flex:none}
+.logo b{display:block;font-family:var(--hd);font-weight:800;font-size:26px;line-height:.9;letter-spacing:.01em}
+.logo small{display:flex;gap:0;height:4px;width:100%;margin-top:4px;border-radius:2px;overflow:hidden}
+.logo small i{flex:1}.logo small i:nth-child(1){background:#1DAA52}.logo small i:nth-child(2){background:#e9e4dc}.logo small i:nth-child(3){background:var(--red)}
+.nav{display:none;gap:4px}
+.nav a{font-family:var(--hd);font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.02em;padding:10px 14px;border-radius:10px;transition:color .15s,background-color .15s}
+.nav a:hover{color:var(--red);background:var(--tint)}
+.tel{display:none;align-items:center;gap:8px;font-weight:700;padding:8px 12px;border-radius:10px}
+.tel:hover{background:var(--bg)}
+.tel .ico{color:var(--red)}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;transition:background-color .15s,transform .15s var(--ease)}
+.cartbtn:hover{background:var(--red-d)}
+.cartbtn .n{position:absolute;top:-6px;left:28px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--yellow);color:#1b1205;font-size:12px;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .25s var(--ease)}
+.cartbtn .n.on{transform:scale(1)}
+.cartbtn .t{display:none}
+.bump{animation:bump .45s var(--ease)}
+@keyframes bump{35%{transform:scale(1.12)}}
+@media(min-width:1000px){.nav{display:flex}.tel{display:flex}.promo .dot{display:block}}
+@media(min-width:560px){.cartbtn .t{display:inline}}
+</style>
+<div class="promo"><div class="wrap"><span class="pm-t" id="pm-t"></span><span class="dot" id="pm-dot"></span><span class="pm-c"><a class="pbtn call-b js-call js-ph" href="tel:+902325030130" data-num="0232 503 01 30"><svg class="ico"><use href="#i-phone"/></svg><b>Ara</b> <span class="js-ph-t">0232 503 01 30</span></a><a class="pbtn wa-b js-wa" href="https://wa.me/905055831292" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span class="wa-l">WhatsApp'tan yaz</span><span class="wa-s">WhatsApp</span></a></span></div></div>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Italian Tekeri ana sayfa"><svg aria-hidden="true"><use href="#i-mark"/></svg><span><b>ITALIAN TEKERİ</b><small><i></i><i></i><i></i></small></span></a>
+    <nav class="nav" aria-label="Ana menü"><a href="#kampanyalar">Kampanyalar</a><a href="#cazip">Pizzalar</a><a href="#aparatif">Aparatifler</a><a href="#icecek">İçecekler</a></nav>
+    <a class="tel js-call js-ph" href="tel:+902325030130" data-num="0232 503 01 30"><svg class="ico"><use href="#i-phone"/></svg><span>Ara: <span class="js-ph-t">0232 503 01 30</span></span></a>
+    <button class="thm srch-d" id="open-search" type="button" aria-label="Menüde ara"><svg class="ico"><use href="#i-search"/></svg></button>
+    <button class="thm" id="thm" type="button" aria-label="Koyu modu aç/kapat"><svg class="ico moon"><use href="#i-moon"/></svg><svg class="ico sun"><use href="#i-sun"/></svg></button>
+    <button class="cartbtn" id="open-cart" type="button" aria-label="Sepeti aç"><svg class="ico"><use href="#i-bag"/></svg><span class="n" id="hdr-n">0</span><span class="t" id="hdr-t">Sepetim</span></button>
+  </div>
+</header>
+<div class="status" id="status" role="status" hidden></div>
+
+<main id="top">
+<h1 class="sr">Italian Tekeri online pizza siparişi</h1>
+
+<!-- Kampanya slaytları -->
+<style>
+.hero{padding:20px 0 0}
+.slider{position:relative;border-radius:22px;overflow:hidden;background:var(--dark)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;min-height:560px;display:grid;grid-template-rows:290px auto;overflow:hidden;color:#fff}
+.slide .pic{position:relative;overflow:hidden}
+.slide .txt{position:relative;z-index:1;padding:8px 24px 72px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#1b1205;font-family:var(--hd);font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase;padding:6px 14px 5px;border-radius:999px}
+.slide h2{font-size:clamp(40px,9vw,84px);line-height:.88}
+.slide h2 em{font-style:normal;color:var(--yellow)}
+.slide .big{font-family:var(--hd);font-weight:800;font-size:clamp(76px,17vw,148px);line-height:.8;letter-spacing:-.01em}
+.slide .big small{font-size:.48em;vertical-align:.62em;margin-left:4px}
+.slide .big span{font-size:.3em;margin-left:6px;letter-spacing:.02em;color:rgba(255,255,255,.8)}
+.slide p.sub{font-size:16px;color:rgba(255,255,255,.86);max-width:44ch}
+.slide .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.s1{background:#1c1d1f}
+.s1 .pic img{position:absolute;width:300px;height:300px;max-width:none;left:calc(50% - 150px);top:-4px;-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 99%);mask-image:radial-gradient(closest-side,#000 80%,transparent 99%);animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s2{background:var(--red)}
+.s2 .pic .c{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.s2 .pic .c img{width:100%;height:100%;object-fit:cover;transform:scale(1.42)}
+.s2 .pic .c1{left:4%;top:8%}.s2 .pic .c2{right:4%;top:22%}
+.s2 .pic .x2{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:2;width:74px;height:74px;border-radius:50%;background:var(--yellow);color:#1b1205;font-family:var(--hd);font-weight:800;font-size:34px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.s3{background:#120f0d}
+.s3 .pic img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.s3 .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#120f0d 0%,rgba(18,15,13,0) 45%)}
+.sl-nav{position:absolute;left:24px;bottom:22px;z-index:3;display:flex;align-items:center;gap:8px}
+.sl-nav .d{position:relative;overflow:hidden;width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.4);transition:width .3s var(--ease),background-color .3s}
+.sl-nav .d.on::after{content:"";position:absolute;inset:0;background:var(--yellow);transform-origin:left;animation:fill 6s linear forwards}
+.slider.paused .sl-nav .d.on::after{animation-play-state:paused}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sl-nav .d.on{width:30px;background:#fff}
+.sl-arr{position:absolute;bottom:14px;right:16px;z-index:3;display:flex;gap:8px}
+.sl-arr button{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;transition:background-color .15s}
+.sl-arr button:hover{background:rgba(255,255,255,.26)}
+@media(min-width:900px){
+  .hero{padding-top:28px}
+  .slide{min-height:520px;grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .slide .txt{justify-content:center;padding:56px 0 80px 64px}
+  .slide .pic{order:2}
+  .slide h2{font-size:clamp(54px,5.4vw,88px)}
+  .s1 .pic img{width:auto;height:128%;left:auto;right:-10%;top:-14%}
+  .s2 .pic .c{width:58%}.s2 .pic .c1{left:0;top:10%}.s2 .pic .c2{right:2%;top:30%}
+  .s3 .pic::after{background:linear-gradient(90deg,#120f0d 0%,rgba(18,15,13,0) 40%)}
+  .sl-nav{left:64px;bottom:30px}.sl-arr{right:28px;bottom:24px}
+}
+
+@media(max-width:899px){
+  .hero{padding-top:12px}
+  .slider{border-radius:20px}
+  .slide{min-height:0;grid-template-rows:250px auto}
+  .slide .txt{padding:4px 20px 64px;gap:12px}
+  .slide h2{font-size:clamp(34px,9.5vw,48px)}
+  .slide .big{font-size:clamp(64px,18vw,92px)}
+  .slide p.sub{font-size:15px}
+  .slide .acts{width:100%}
+  .slide .acts .btn{flex:1;min-height:50px;padding:0 16px}
+  .s1 .pic img{width:270px;height:270px;left:calc(50% - 135px);top:-6px}
+  .sl-nav{left:20px;bottom:24px}
+  .sl-arr{display:none}
+}
+</style>
+<section class="hero" id="hero" aria-label="Kampanyalar">
+  <div class="wrap">
+    <div class="slider" id="slider">
+      <div class="track" id="track"></div>
+      <div class="sl-nav" id="dots"></div>
+      <div class="sl-arr"><button type="button" id="prev" aria-label="Önceki"><svg class="ico"><use href="#i-left"/></svg></button><button type="button" id="next" aria-label="Sonraki"><svg class="ico"><use href="#i-right"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Kısa bilgiler -->
+<style>
+.perks{padding:16px 0 0}
+.perks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.perks li{background:var(--surface);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:var(--sh)}
+.perks .i{width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--red);display:grid;place-items:center;flex:none}
+.perks b{display:block;font-size:14.5px;line-height:1.25}
+.perks small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+@media(max-width:760px){.perks ul{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;gap:10px;padding-bottom:4px}.perks ul::-webkit-scrollbar{display:none}.perks li{flex:0 0 80%;scroll-snap-align:start;padding:12px 14px}}
+</style>
+
+<!-- Kategori daireleri -->
+<style>
+.cats{padding:34px 0 0}
+.cats .row{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px;scroll-snap-type:x proximity}
+.cats .row::-webkit-scrollbar{display:none}
+.cats a{flex:0 0 auto;width:92px;display:flex;flex-direction:column;align-items:center;gap:8px;scroll-snap-align:start;text-align:center}
+.cats .ph{width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--surface);box-shadow:var(--sh);border:3px solid var(--surface);transition:transform .2s var(--ease),border-color .2s}
+.cats .ph img{width:100%;height:100%;object-fit:cover}
+.cats span{font-family:var(--hd);font-weight:700;font-size:17px;text-transform:uppercase;line-height:1}
+.cats a:hover .ph{transform:translateY(-3px);border-color:var(--red)}
+@media(min-width:1000px){.cats .row{justify-content:space-between}.cats a{width:118px}.cats .ph{width:110px;height:110px}.cats span{font-size:19px}}
+</style>
+<div class="checker" aria-hidden="true"></div>
+<nav class="cats" aria-label="Kategoriler">
+  <div class="wrap"><div class="row">
+    <a href="#kampanyalar"><span class="ph"><img src="img/dilim-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Kampanyalar</span></a>
+    <a href="#cazip"><span class="ph"><img src="img/sucuklu-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Cazip</span></a>
+    <a href="#klasik"><span class="ph"><img src="img/kesim-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Klasik</span></a>
+    <a href="#gurme"><span class="ph"><img src="img/tavuklu-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Gurme</span></a>
+    <a href="#aparatif"><span class="ph"><img src="img/sogan-halkasi-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Aparatifler</span></a>
+    <a href="#icecek"><span class="ph"><img src="img/kola-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>İçecekler</span></a>
+    <a href="#sos"><span class="ph"><img src="img/soslar-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Soslar</span></a>
+  </div></div>
+</nav>
+
+<!-- Yapışkan sekmeler -->
+<style>
+.tabs{position:sticky;top:68px;z-index:40;background:var(--bg);margin-top:26px;box-shadow:0 1px 0 var(--line)}
+.tabs .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.tabs .row::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);transition:all .15s}
+.tabs a:hover{color:var(--red)}
+.tabs a.on{background:var(--ink);color:var(--bg);box-shadow:none}
+</style>
+<nav class="tabs" aria-label="Menü bölümleri"><div class="wrap"><div class="row" id="tabs">
+  <a href="#kampanyalar" data-t="kampanyalar">Kampanyalar</a><a href="#cazip" data-t="cazip">Cazip Tekerler</a><a href="#klasik" data-t="klasik">Klasik Tekerler</a><a href="#gurme" data-t="gurme">Gurme Tekerler</a><a href="#aparatif" data-t="aparatif">Aparatifler</a><a href="#icecek" data-t="icecek">İçecekler</a><a href="#sos" data-t="sos">Soslar</a>
+</div></div></nav>
+
+<!-- Bölümler (ortak) -->
+<style>
+.sec{padding:48px 0 0}
+@media(max-width:640px){.sec{padding-top:40px}.sec-h{margin-bottom:16px}.sec-h p{font-size:15px}.card{border-radius:18px}.card h3{font-size:23px}}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:22px}
+.sec-h h2{font-size:clamp(38px,5vw,56px)}
+.sec-h h2 span{color:var(--red)}
+.sec-h p{color:var(--muted);max-width:60ch;margin-top:8px}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sizes span{background:var(--surface);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.sizes b{color:var(--red)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.grid.g5{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1240px){.grid.g5{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.grid.g5 .card h3{font-size:24px}}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:grid;grid-template-columns:118px minmax(0,1fr);transition:box-shadow .25s var(--ease),transform .25s var(--ease);cursor:pointer}
+.card:hover{box-shadow:var(--sh2);transform:translateY(-3px)}
+.card .im{position:relative;overflow:hidden;background:var(--line)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.card:hover .im img{transform:scale(1.06)}
+.card .bd{padding:14px 14px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:24px}
+.card .ds{color:var(--muted);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
+.price{font-family:var(--hd);font-weight:800;font-size:28px;line-height:1}
+.price small{font-family:"Inter",sans-serif;font-size:12px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0;text-transform:none}
+.add{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:14.5px;transition:background-color .15s,transform .15s var(--ease)}
+.add:hover{background:var(--red-d)}.add:active{transform:scale(.95)}
+.badge{position:absolute;left:10px;top:10px;background:var(--yellow);color:#1b1205;font-family:var(--hd);font-weight:800;font-size:15px;letter-spacing:.03em;text-transform:uppercase;padding:4px 10px 3px;border-radius:8px}
+.badge.r{background:var(--red);color:#fff}
+@media(min-width:640px){
+  .card{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .card .im{aspect-ratio:4/3}
+  .card .bd{padding:16px 18px 18px}
+  .card h3{font-size:27px}
+}
+
+/* v5 decorative banners */
+.sec-h.bn{position:relative;overflow:hidden;border-radius:24px;min-height:190px;padding:28px 28px 24px;align-items:flex-end;color:#fff;background:#1a1410 var(--bi) center/cover no-repeat;isolation:isolate;margin-bottom:26px}
+.sec-h.bn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,10,8,.86) 0%,rgba(14,10,8,.55) 55%,rgba(14,10,8,.25) 100%)}
+.sec-h.bn::after{content:"";position:absolute;left:28px;top:24px;width:66px;height:6px;border-radius:3px;background:linear-gradient(90deg,#1f9a4a 0 33.3%,#fff 33.3% 66.6%,#D62329 66.6%)}
+.sec-h.bn h2{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.sec-h.bn p{color:rgba(255,255,255,.86);font-size:16px}
+.sec-h.bn .sizes span{background:rgba(255,255,255,.95);color:#1a1410;box-shadow:none}
+.checker{height:18px;background:repeating-conic-gradient(#D62329 0 25%,#fff 0 50%) 0 0/18px 18px;opacity:.95}
+html.dark .checker{background:repeating-conic-gradient(#D62329 0 25%,#241c17 0 50%) 0 0/18px 18px}
+.card{box-shadow:0 1px 0 var(--line),0 8px 24px -16px rgba(40,20,10,.35)}
+.card:hover{transform:translateY(-2px)}
+@media(max-width:640px){.sec-h.bn{min-height:170px;padding:22px 18px 18px;border-radius:20px;margin-left:-4px;margin-right:-4px}.sec-h.bn::after{left:18px;top:18px}.sec-h.bn h2{font-size:38px}.sec-h.bn p{font-size:14.5px}}
+</style>
+
+<section class="sec" id="kampanyalar"><div class="wrap"></div></section>
+<div id="pizzalar"></div>
+<section class="sec" id="aparatif"><div class="wrap"></div></section>
+
+<!-- İçecekler + soslar -->
+<style>
+.split{display:grid;gap:16px}
+.banner{position:relative;border-radius:var(--r);overflow:hidden;min-height:220px;background:#222;color:#fff;display:flex;align-items:flex-end}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 60%)}
+.banner div{position:relative;z-index:1;padding:20px 22px}
+.banner h3{font-size:36px}
+.banner p{color:rgba(255,255,255,.85);font-size:14px;margin-top:6px}
+.list{background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);padding:6px 18px}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.li+.li{border-top:1px solid var(--line)}
+.li b{font-weight:700;margin-right:auto;font-size:15.5px}
+.li .op{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--bg);font-weight:600;font-size:14px;transition:background-color .15s,color .15s,transform .15s var(--ease)}
+.pill strong{font-weight:800}
+.pill:hover{background:var(--red);color:#fff}
+.pill:active{transform:scale(.95)}
+.pill.ok{background:var(--green);color:#fff}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.banner{min-height:100%}}
+</style>
+<section class="sec" id="icecek"><div class="wrap">
+  <div class="sec-h"><div><h2>İçecekler</h2><p id="ic-sub"></p></div></div>
+  <div class="split">
+    <div class="banner"><img id="ic-ban" src="img/kola-k.jpg" alt="Buzlu soğuk içecek" loading="lazy" width="600" height="600"></div>
+    <div class="list" id="l-icecek"></div>
+  </div>
+</div></section>
+<section class="sec" id="sos"><div class="wrap">
+  <div class="sec-h"><div><h2>Soslar</h2></div></div>
+  <div class="split">
+    <div class="banner"><img id="sos-ban" src="img/soslar-k.jpg" alt="Soğan halkası ve soslar" loading="lazy" width="600" height="600"></div>
+    <div class="list" id="l-sos"></div>
+  </div>
+</div></section>
+
+<!-- Nasıl sipariş -->
+<style>
+.how{padding:64px 0 0}
+.how .box{background:var(--dark);color:#fff;border-radius:22px;padding:34px 24px;display:grid;gap:26px}
+.how h2{font-size:clamp(36px,4.6vw,54px)}
+.how h2 span{color:var(--yellow)}
+.steps{display:grid;gap:14px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);font-family:var(--hd);font-weight:800;font-size:24px;display:grid;place-items:center}
+.steps b{display:block;font-size:16px}
+.steps small{display:block;color:rgba(255,255,255,.72);font-size:14px;margin-top:2px}
+@media(min-width:900px){.how .box{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center;padding:44px 48px}.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+</style>
+</main>
+
+<!-- Alt bilgi -->
+<style>
+.foot{background:var(--dark);color:#fff;margin-top:64px;padding:48px 0 calc(110px + env(safe-area-inset-bottom))}
+.foot .top{display:grid;gap:30px}
+.foot .logo b{color:#fff}
+.foot p{color:rgba(255,255,255,.7);font-size:14.5px;margin-top:14px;max-width:40ch}
+.foot h3{font-size:22px;margin-bottom:12px;color:var(--yellow)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot li a{color:rgba(255,255,255,.85);display:inline-flex;align-items:center;gap:10px;padding:2px 0}
+.foot li a:hover{color:#fff}
+.foot .ico{color:var(--yellow)}
+.foot .note{font-size:13.5px;color:rgba(255,255,255,.6);line-height:1.6}
+.foot .bot{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.55)}
+@media(min-width:900px){.foot .top{grid-template-columns:1.3fr 1fr 1fr 1.3fr}}
+</style>
+<div class="checker" aria-hidden="true"></div>
+<footer class="foot" id="iletisim">
+  <div class="wrap">
+    <div class="top">
+      <div><a class="logo" href="#top"><svg aria-hidden="true"><use href="#i-mark"/></svg><span><b>ITALIAN TEKERİ</b><small><i></i><i></i><i></i></small></span></a><p id="ft-about"></p></div>
+      <div><h3>Menü</h3><ul><li><a href="#kampanyalar">Teker menüler</a></li><li><a href="#cazip">Cazip tekerler</a></li><li><a href="#klasik">Klasik tekerler</a></li><li><a href="#gurme">Gurme tekerler</a></li><li><a href="#aparatif">Aparatifler</a></li><li><a href="#icecek">İçecekler</a></li></ul></div>
+      <div><h3>İletişim</h3><ul id="ft-contact"></ul></div>
+      <div><h3>Bilgi</h3><p class="note" id="ft-info" style="margin-top:0"></p></div>
+    </div>
+    <div class="bot"><span>© <span id="yr">2026</span> Italian Tekeri. Tüm hakları saklıdır.</span><span>Fiyatlar TL'dir. Görseller temsilidir.</span></div>
+  </div>
+</footer>
+
+<!-- Ürün penceresi -->
+<style>
+.veil{position:fixed;inset:0;z-index:80;background:rgba(15,10,6,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.veil.on{opacity:1;visibility:visible;transition:opacity .25s}
+.modal{position:fixed;z-index:81;left:0;right:0;bottom:0;max-height:94svh;background:var(--surface);border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden;transform:translateY(104%);visibility:hidden;transition:transform .38s var(--ease),visibility 0s .38s}
+.modal.on{transform:none;visibility:visible;transition:transform .38s var(--ease)}
+.modal .x{position:absolute;right:12px;top:12px;z-index:3;width:42px;height:42px;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.modal .scroll{overflow-y:auto;overscroll-behavior:contain;flex:1}
+.modal .mi{aspect-ratio:16/10;background:#eee;overflow:hidden}
+.modal .mi img{width:100%;height:100%;object-fit:cover}
+.modal .mb{padding:20px 20px 8px}
+.modal h3{font-size:36px}
+.modal .md{color:var(--muted);margin-top:8px;font-size:15px}
+.grp{margin-top:22px}
+.grp h4{font-family:"Inter",sans-serif;text-transform:none;font-size:15px;font-weight:800;letter-spacing:0;line-height:1.3;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.grp h4 small{font-weight:600;color:var(--muted);font-size:13px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:10px 14px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;transition:box-shadow .15s,background-color .15s}
+.opt span b{font-size:15px}
+.opt span small{color:var(--muted);font-size:13px}
+.opt span em{font-style:normal;font-weight:800;color:var(--red);font-size:15px;white-space:nowrap}
+.opt input:checked+span{box-shadow:inset 0 0 0 2px var(--red);background:var(--tint)}
+.opt input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+.opts.chk span{min-height:48px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.sel{width:100%;min-height:52px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface);font:inherit;font-size:16px;padding:0 14px;color:var(--ink);appearance:auto}
+.sel:focus{outline:none;box-shadow:inset 0 0 0 2px var(--red)}
+.sel.err{box-shadow:inset 0 0 0 2px var(--red);background:var(--tint)}
+.mf{padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;box-shadow:0 -1px 0 var(--line)}
+.qty{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border-radius:999px;padding:4px}
+.qty button{width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:700;display:grid;place-items:center;transition:background-color .15s}
+.qty button:hover{background:var(--surface)}
+.qty span{min-width:24px;text-align:center;font-weight:800}
+.mf .btn{flex:1}
+@media(min-width:900px){
+  .modal{left:50%;top:50%;right:auto;bottom:auto;width:920px;max-height:86vh;border-radius:24px;transform:translate(-50%,-46%) scale(.98);opacity:0;transition:transform .3s var(--ease),opacity .25s,visibility 0s .3s}
+  .modal.on{transform:translate(-50%,-50%);opacity:1;transition:transform .3s var(--ease),opacity .25s}
+  .modal .body{display:grid;grid-template-columns:400px minmax(0,1fr);flex:1;min-height:0}
+  .modal .mi{aspect-ratio:auto;height:100%}
+  .modal .scroll{display:flex;flex-direction:column}
+  .modal .mb{padding:28px 28px 12px}
+  .mf{padding:16px 28px}
+}
+@media(max-width:899px){.modal .body{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto}.modal .scroll{overflow:visible}}
+</style>
+<div class="veil" id="veil"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-h">
+  <span class="grab" aria-hidden="true"></span>
+  <button class="x" type="button" id="m-x" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button>
+  <div class="body">
+    <div class="mi"><img id="m-img" src="img/hero.jpg" alt="" width="900" height="900"></div>
+    <div class="scroll">
+      <div class="mb"><h3 id="m-h"></h3><p class="md" id="m-d"></p><div id="m-opts"></div></div>
+    </div>
+  </div>
+  <div class="mf"><div class="qty"><button type="button" id="m-minus" aria-label="Azalt">−</button><span id="m-q">1</span><button type="button" id="m-plus" aria-label="Artır">+</button></div><button class="btn btn-red" type="button" id="m-add">Sepete ekle</button></div>
+</div>
+
+<!-- Sepet -->
+<style>
+.drawer{position:fixed;z-index:81;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .38s var(--ease),visibility 0s .38s}
+.drawer.on{transform:none;visibility:visible;transition:transform .38s var(--ease)}
+.dh{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px 20px;box-shadow:0 1px 0 var(--line)}
+.dh h3{font-size:30px;margin-right:auto}
+.dh .back{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.dh .x{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.db{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 20px}
+.df{padding:14px 20px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--line);background:var(--surface)}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;align-items:start}
+.it+.it{border-top:1px solid var(--line)}
+.it img{width:64px;height:64px;border-radius:12px;object-fit:cover;grid-row:span 2}
+.it b{font-size:15px;line-height:1.3}
+.it ul{list-style:none;margin:2px 0 0;padding:0;color:var(--muted);font-size:13px;line-height:1.45}
+.it .p{font-weight:800;white-space:nowrap}
+.it .ctl{grid-column:2 / 4;display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.it .qty button{width:34px;height:34px;font-size:19px}
+.rm{color:var(--muted);display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:8px}
+.rm:hover{color:var(--red)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.sum span{color:var(--muted);font-weight:600}
+.sum b{font-family:var(--hd);font-weight:800;font-size:34px}
+.df .btn{width:100%}
+.empty{text-align:center;padding:50px 10px 20px;color:var(--muted)}
+.empty .ph{width:110px;height:110px;border-radius:50%;margin:0 auto 18px;overflow:hidden;opacity:.9}
+.empty .ph img{width:100%;height:100%;object-fit:cover}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.fld{margin-top:14px}
+.fld label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;min-height:52px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface);font:inherit;font-size:16px;padding:13px 14px;color:var(--ink);transition:box-shadow .15s}
+.fld textarea{min-height:88px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--red)}
+.fld .e{display:none;color:var(--red);font-size:13px;font-weight:600;margin-top:5px}
+.fld.err input,.fld.err textarea{box-shadow:inset 0 0 0 2px var(--red);background:var(--tint)}
+.fld.err .e{display:block}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:14px;padding:4px}
+.seg label{position:relative;margin:0}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:11px;font-weight:700;font-size:14.5px;cursor:pointer;transition:background-color .15s,box-shadow .15s}
+.seg input:checked+span{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.1);color:var(--red)}
+.seg input:focus-visible+span{outline:3px solid var(--yellow)}
+.mini{background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;background:var(--wa);color:#063d1c;font-weight:800;font-size:16.5px;transition:filter .15s,transform .15s var(--ease)}
+.wa:hover{filter:brightness(1.05)}.wa:active{transform:scale(.98)}
+.wa svg{width:24px;height:24px}
+.hint{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+</style>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-h">
+  <div class="dh"><button class="back" type="button" id="d-back" aria-label="Sepete dön" hidden><svg class="ico"><use href="#i-left"/></svg></button><h3 id="d-h">Sepetim</h3><button class="x" type="button" id="d-x" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="db" id="d-b"></div>
+  <div class="df" id="d-f"></div>
+</aside>
+
+<!-- Mobil sepet çubuğu + WhatsApp + bildirim -->
+<style>
+.mbar{position:fixed;z-index:60;left:0;right:0;bottom:0;background:var(--surface);box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(0,0,0,.06);padding:6px 10px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr 1.6fr;gap:4px;align-items:center;transform:translateY(110%);transition:transform .35s var(--ease)}
+.mbar.on{transform:none}
+.mbar a,.mbar>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border-radius:14px;font-size:11.5px;font-weight:700;color:var(--muted);transition:color .15s,background-color .15s}
+.mbar a:active,.mbar>button:active{background:var(--bg)}
+.mbar a.on{color:var(--red)}
+.mbar .ico{width:22px;height:22px}
+.mbar .cart{flex-direction:row;gap:10px;background:var(--red);color:#fff;border-radius:16px;font-size:14px;padding:0 12px;position:relative}
+.mbar .cart .c{position:absolute;top:4px;left:26px;background:var(--yellow);color:#1b1205;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:800;padding:0 5px}
+.mbar .cart .tx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.mbar .cart .tx small{font-size:11px;opacity:.85;font-weight:600}
+@media(max-width:899px){body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.foot{padding-bottom:40px}}
+.fab{position:fixed;z-index:59;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(29,170,82,.4);transition:transform .25s var(--ease),opacity .25s}
+.fab svg{width:30px;height:30px}
+.fab:hover{transform:scale(1.06)}
+.fab.off{opacity:0;transform:scale(.6);pointer-events:none}
+@media(max-width:899px){.fab{display:none}}
+.toast{position:fixed;z-index:90;left:50%;top:calc(80px + env(safe-area-inset-top));transform:translate(-50%,-14px);opacity:0;pointer-events:none;background:#1f1c1a;color:#fff;border-radius:16px;padding:10px 16px 10px 10px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:opacity .25s,transform .3s var(--ease);max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.toast b{display:block;font-size:14.5px}
+.toast small{display:block;color:rgba(255,255,255,.7);font-size:12.5px}
+.toast .ok{width:24px;height:24px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+.toast .ok svg{width:14px;height:14px}
+body.lock{overflow:hidden}
+.search{position:fixed;z-index:82;inset:0;background:var(--surface);display:flex;flex-direction:column;transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .3s var(--ease),opacity .25s,visibility 0s .3s}
+.search.on{transform:none;opacity:1;visibility:visible;transition:transform .3s var(--ease),opacity .25s}
+.sh{display:flex;align-items:center;gap:10px;margin:calc(12px + env(safe-area-inset-top)) 14px 6px;padding:0 6px 0 16px;border-radius:16px;background:var(--bg);min-height:56px}
+.sh>.ico{color:var(--muted)}
+.sh input{flex:1;border:0;background:none;font:inherit;font-size:17px;color:var(--ink);min-height:52px;outline:none}
+.sh .x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.sr-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 14px}
+.sr-chips::-webkit-scrollbar{display:none}
+.sr-chips button{flex:none;padding:8px 14px;border-radius:999px;background:var(--bg);font-weight:600;font-size:14px}
+.sres{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 14px 24px}
+.sres .r{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 6px;border-radius:14px;transition:background-color .15s}
+.sres .r:hover{background:var(--bg)}
+.sres .r+.r{box-shadow:0 -1px 0 var(--line)}
+.sres img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.sres b{display:block;font-size:15.5px}
+.sres small{display:block;color:var(--muted);font-size:13px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sres .pr{font-weight:800;white-space:nowrap}
+.sres .no{text-align:center;color:var(--muted);padding:40px 10px}
+.sres h5{margin:14px 6px 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+@media(min-width:900px){.search{inset:auto;left:50%;top:90px;width:640px;max-height:min(640px,80vh);border-radius:22px;transform:translate(-50%,10px);box-shadow:0 24px 60px rgba(0,0,0,.25)}.search.on{transform:translate(-50%,0)}.sh{margin:14px 14px 4px}}
+.ups{margin-top:18px;padding-top:16px;box-shadow:0 -1px 0 var(--line)}
+.ups h4{font-family:"Inter",sans-serif;text-transform:none;font-size:15px;font-weight:800;letter-spacing:0;margin-bottom:10px}
+.ups .row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.ups .row::-webkit-scrollbar{display:none}
+.ups button{flex:0 0 132px;text-align:left;background:var(--bg);border-radius:14px;overflow:hidden;transition:transform .15s var(--ease)}
+.ups button:active{transform:scale(.96)}
+.ups img{width:100%;height:78px;object-fit:cover}
+.ups span{display:block;padding:8px 10px 10px;font-size:13px;line-height:1.3}
+.ups span b{display:block;font-size:13.5px}
+.ups span em{font-style:normal;font-weight:800;color:var(--red)}
+.done{text-align:center;padding:36px 8px 10px}
+.done .ck{width:84px;height:84px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;margin:0 auto 18px;animation:pop .5s var(--ease)}
+.done .ck svg{width:42px;height:42px}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.done h4{font-size:34px}
+.done p{color:var(--muted);margin-top:10px;font-size:15px}
+.done .no{display:inline-block;margin-top:14px;background:var(--bg);border-radius:12px;padding:10px 16px;font-weight:800;letter-spacing:.03em}
+@media(min-width:900px){.mbar{display:none}}
+</style>
+<nav class="mbar on" id="mbar" aria-label="Alt menü">
+  <a href="#top" data-mb="top"><svg class="ico"><use href="#i-home"/></svg>Ana sayfa</a>
+  <a href="#cazip" data-mb="menu"><svg class="ico"><use href="#i-slice"/></svg>Menü</a>
+  <button type="button" id="mb-search"><svg class="ico"><use href="#i-search"/></svg>Ara</button>
+  <button type="button" class="cart" id="mbar-b"><svg class="ico"><use href="#i-bag"/></svg><span class="c" id="mbar-n">0</span><span class="tx"><span>Sepetim</span><small id="mbar-t">0 ₺</small></span></button>
+</nav>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Menüde ara">
+  <div class="sh"><svg class="ico"><use href="#i-search"/></svg><input id="sq" type="search" placeholder="Pizza, malzeme, içecek ara…" autocomplete="off" enterkeyhint="search"><button type="button" class="x" id="s-x" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="sr-chips" id="s-chips"></div>
+  <div class="sres" id="sres"></div>
+</div>
+<a class="fab js-wa" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yaz"><svg><use href="#i-wa"/></svg></a>
+<div class="ctoast" id="ctoast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><img id="t-img" src="img/hero-k.jpg" alt=""><span><b id="t-b"></b><small id="t-s">Sepete eklendi</small></span><span class="ok"><svg><use href="#i-check"/></svg></span></div>
+
+<style>
+/* v4: tam ekran fotoğraflı giriş, sade başlıklar */
+.hero{padding:0}
+.hero .wrap{max-width:none;padding:0}
+.slider{border-radius:0}
+.slide{display:block;min-height:min(78svh,640px);position:relative}
+.slide .pic{position:absolute;inset:0}
+.slide .pic img,.s1 .pic img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;left:0!important;top:0!important;object-fit:cover;animation:none;-webkit-mask-image:none;mask-image:none;transform:none}
+.s1 .pic img{object-position:50% 45%}
+.slide .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,8,6,.92) 0%,rgba(10,8,6,.55) 45%,rgba(10,8,6,.1) 75%)}
+.s3 .pic::after{background:linear-gradient(0deg,rgba(10,8,6,.92) 0%,rgba(10,8,6,.55) 45%,rgba(10,8,6,.1) 75%)}
+.slide .txt{position:absolute;left:0;right:0;bottom:0;padding:0 20px 64px;max-width:1280px;margin:0 auto}
+.slide h2{font-size:clamp(34px,8.5vw,72px)}
+.slide h2 em{color:inherit}
+.tag{border-radius:6px}
+.sec-h h2 span{color:inherit}
+@media(min-width:900px){
+  .slide{min-height:620px}
+  .slide .pic::after,.s3 .pic::after{background:linear-gradient(90deg,rgba(10,8,6,.9) 0%,rgba(10,8,6,.6) 38%,rgba(10,8,6,0) 65%)}
+  .slide .txt{top:0;justify-content:center;padding:0 32px 40px;left:0;right:0}
+  .slide .txt>*{max-width:560px}
+  .s1 .pic img{object-position:80% 50%}
+  .sl-nav{left:max(32px,calc((100% - 1280px)/2 + 32px))}
+}
+.cats{padding-top:28px}
+</style>
+<!--IT_DATA-->
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
