@@ -274,9 +274,12 @@ async function stat(req, env, ctx, url){
   if (ext === "html"){
     let html = await r.text();
     html = html.replace(/(src|href)="(app\.js|data\.js|admin\.js)"/g, `$1="$2?v=${ver}"`);
+    // Görseller ve yazı tipleri doğrudan CDN'den (jsDelivr) yüklenir: ön yüz (Netlify) kotası harcanmaz.
+    const cdnT = env.CDN || (/^https:\/\//.test(env.SRC || "") ? env.SRC : ""), cdn = cdnT ? cdnT.replace("{v}", await siteVer(env)).replace(/\/$/, "") : "";
+    if (cdn) html = html.replace(/(src|href)="(img|fonts)\//g, `$1="${cdn}/$2/`).replace(/url\((['"]?)(img|fonts)\//g, `url($1${cdn}/$2/`);
     if (path === "/index.html"){
-      let inject = "";
-      try{ await init(env); const d = await getData(env); if (d.raw) inject = `<script>window.__D=${d.raw.replace(/</g, "\\u003c")}</script>` }catch(e){}
+      let inject = cdn ? `<script>window.__IMG=${JSON.stringify(cdn + "/img/")}</script>` : "";
+      try{ await init(env); const d = await getData(env); if (d.raw) inject += `<script>window.__D=${d.raw.replace(/</g, "\\u003c")}</script>` }catch(e){}
       html = html.replace("<!--IT_DATA-->", inject);
     }
     const h = {"content-type":TYPES.html, "cache-control":"no-cache", ...SEC};

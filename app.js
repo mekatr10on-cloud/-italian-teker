@@ -18,8 +18,9 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 const EN = n => /Margarita|Special|Mix|Yumi/.test(n) ? ' lang="en"' : "";
 const ENW = t => String(t).replace(/(Medium|medium)/g, '<span lang="en">$1</span>');
 const isUrl = s => /^(\/|https?:|data:)/.test(s || "");
-const K = n => !n ? "img/hero-k.jpg" : isUrl(n) ? (/^\/u\//.test(n) ? n + "-k" : n) : `img/${n}-k.jpg`;
-const F = n => !n ? "img/hero.jpg" : isUrl(n) ? n : `img/${n}.jpg`;
+const IB = window.__IMG || "img/";
+const K = n => !n ? IB + "hero-k.jpg" : isUrl(n) ? (/^\/u\//.test(n) ? n + "-k" : n) : `${IB}${n}-k.jpg`;
+const F = n => !n ? IB + "hero.jpg" : isUrl(n) ? n : `${IB}${n}.jpg`;
 const tel = s => "+90" + String(s || "").replace(/\D/g, "").replace(/^90/, "").replace(/^0/, "");
 const T = s => String(s || "").replace(/\{tel\}/g, S.phone || "");
 const waNum = () => String(S.whatsapp || "").replace(/\D/g, "").replace(/^0/, "90");
@@ -479,7 +480,9 @@ document.addEventListener("click", e => { const c = e.target.closest("[data-chip
 
 /* ===== görsel yükleme + görünme ===== */
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") e.target.classList.add("ld") }, true);
-document.addEventListener("error", e => { const i = e.target; if (i.tagName === "IMG" && !i.dataset.fb){ i.dataset.fb = 1; i.src = /-k\.jpg$|-k$/.test(i.src) ? "img/hero-k.jpg" : "img/hero.jpg" } }, true);
+document.addEventListener("error", e => { const i = e.target; if (i.tagName !== "IMG") return; const s = i.getAttribute("src") || "";
+  if (!i.dataset.fb && IB !== "img/" && s.indexOf(IB) === 0){ i.dataset.fb = 1; i.src = "img/" + s.slice(IB.length); return }
+  if (i.dataset.fb !== "2"){ i.dataset.fb = 2; i.src = /-k\.jpg$|-k$/.test(s) ? "img/hero-k.jpg" : "img/hero.jpg" } }, true);
 function markLoaded(){ document.querySelectorAll(".card .im img").forEach(i => { if (i.complete && i.naturalWidth) i.classList.add("ld") }) }
 function reveal(){
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
