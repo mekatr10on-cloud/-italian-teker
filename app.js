@@ -17,6 +17,8 @@ const fmt = n => Number(n || 0).toLocaleString("tr-TR") + " ₺";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const EN = n => /Margarita|Special|Mix|Yumi/.test(n) ? ' lang="en"' : "";
 const ENW = t => String(t).replace(/(Medium|medium)/g, '<span lang="en">$1</span>');
+/* büyük harfte marka adları PEPSİ / LİPTON gibi görünmesin */
+const ENB = t => esc(t).replace(/\b(Pepsi|Lipton|Ice|Tea|Sprite|Light|Zero|Max|Cola|Fanta|Schweppes|Nestea|Fuse|Cappy)\b/g, '<span lang="en">$1</span>');
 const isUrl = s => /^(\/|https?:|data:)/.test(s || "");
 const IB = window.__IMG || "img/";
 const K = n => !n ? IB + "hero-k.jpg" : isUrl(n) ? (/^\/u\//.test(n) ? n + "-k" : n) : `${IB}${n}-k.jpg`;
@@ -67,6 +69,8 @@ const MBY = {}; MENUS.forEach(m => MBY[m.id] = m);
 const DRINKS = (D.drinks || []).filter(live);
 /* boy başına durum: "on" satışta, "out" tükendi, "off" bu boyda satılmıyor */
 const zst = (d, i) => d.out ? "out" : (d.zs && d.zs[i]) || "on";
+/* boy başına fotoğraf: kutu ve 1 L ayrı fotoğraf olabilir, yoksa içeceğin fotoğrafı */
+const zim = (d, i) => (d.zi && d.zi[i]) || d.img || "kola";
 const OTHERS = (D.others || []).filter(live);
 const SAUCES = (D.sauces || []).filter(live);
 const SAUCE_OK = SAUCES.filter(s => !s.out);
@@ -137,16 +141,20 @@ function render(){
   /* tatlı */
   $("tatli").hidden = !TATLI.length;
   $("tatli").querySelector(".wrap").innerHTML = TATLI.length ? bnr(B.tatli || "sufle", S.tatliTitle || "Tatlılar", S.tatliNote) + `<div class="grid">${TATLI.map(a => sideCard(P[a.id])).join("")}</div>` : "";
-  /* içecek: kutu, şişe ve diğerleri ayrı listelerde */
+  /* içecek: her içecek ve her boy ayrı kart (kutu, 1 L, sonra ayran / soda / su) */
   const ds = DRS.map((z, i) => ({...z, i})).filter(z => z && z.p > 0);
-  $("ic-sub").textContent = ds.length ? ds.map(x => x.s).join(" ve ") + " seçenekleriyle soğuk içecekler." : "";
-  $("ic-ban").src = K(B.icecek || "kola");
-  const pillOut = `<span class="pill off">Tükendi</span>`;
-  const block = (title, meta, rows) => rows ? `<div class="list dl"><div class="lh"><h3>${esc(title)}</h3>${meta ? `<span>${esc(meta)}</span>` : ""}</div>${rows}</div>` : "";
-  $("l-icecek").innerHTML = ds.map(z => block(`${z.s} içecekler`, `${z.l} · ${z.p} ₺`, DRINKS.filter(d => zst(d, z.i) !== "off").map(d => { const out = zst(d, z.i) === "out";
-      return `<div class="li${out ? " is-out" : ""}"><b>${esc(d.n)}</b><span class="op">${out ? pillOut : `<button class="pill" type="button" data-drink="${esc(d.n)}|${esc(z.l)}|${z.p}" data-im="${esc(d.img || "kola")}" aria-label="${esc(d.n)} ${esc(z.l)} ekle, ${z.p} TL">Ekle <strong>${z.p} ₺</strong></button>`}</span></div>` }).join(""))).join("")
-    + block("Diğer içecekler", "", OTHERS.map(o => `<div class="li${o.out ? " is-out" : ""}"><b>${esc(o.n)}</b><span class="op">${o.out ? pillOut : `<button class="pill" type="button" data-drink="${esc(o.n)}||${o.p}" data-im="${esc(o.img || "ice-tea")}" aria-label="${esc(o.n)} ekle, ${o.p} TL">Ekle <strong>${o.p} ₺</strong></button>`}</span></div>`).join(""));
-  const icOk = !!$("l-icecek").innerHTML;
+  const tag = S.drinkTag !== false;
+  const dCard = (n, v, p, im, out, lab, bd) => {
+    const a = `data-drink="${esc(n)}|${esc(v)}|${p}" data-im="${esc(im)}"`;
+    return `<article class="card dk${out ? " is-out" : ""}" ${out ? "" : a} aria-label="${esc(lab)}, ${p} TL">
+    <div class="im"><img src="${K(im)}" alt="${esc(lab)}" loading="lazy" width="600" height="600">${bd ? `<span class="badge">${esc(bd)}</span>` : ""}</div>
+    <div class="bd"><h3>${ENB(n)}</h3><div class="ft"><span class="price">${p}₺</span>${out ? `<span class="only">Tükendi</span>` : `<button class="add" type="button" ${a} aria-label="${esc(lab)} ekle, ${p} TL">Ekle</button>`}</div></div>
+  </article>`;
+  };
+  const cards = ds.map(z => DRINKS.filter(d => zst(d, z.i) !== "off").map(d => dCard(d.n, z.l, z.p, zim(d, z.i), zst(d, z.i) === "out", `${d.n} ${z.l}`, tag ? z.s : "")).join("")).join("")
+    + OTHERS.map(o => dCard(o.n, "", o.p, o.img || "ice-tea", !!o.out, o.n, "")).join("");
+  $("icecek").querySelector(".wrap").innerHTML = cards ? bnr(B.icecek || "kola", S.icecekTitle || "İçecekler", S.icecekNote || "Pizzanın yanına soğuk içecekler.") + `<div class="grid dg">${cards}</div>` : "";
+  const icOk = !!cards;
   $("icecek").hidden = !icOk;
   /* sos */
   $("sos-ban").src = K(B.sos || "soslar");
@@ -381,11 +389,11 @@ document.addEventListener("focusin", e => { if (e.target.closest && e.target.clo
 
 /* ===== olaylar ===== */
 document.addEventListener("click", e => {
-  const t = e.target.closest("button,a,[data-open],[data-camp],[data-direct]");
+  const t = e.target.closest("button,a,[data-open],[data-camp],[data-direct],[data-drink]");
   if (!t){ if (e.target.closest("#d-b") && !e.target.closest("input,textarea,label,select")) document.activeElement?.blur?.(); return }
   if (t.disabled) return;
   const d = t.dataset;
-  const img = t.closest(".card,.r,.li,.ups button")?.querySelector("img") || (t.closest("#modal") ? $("m-img") : null) || (t.closest(".slide") ? t.closest(".slide").querySelector("img") : null) || (t.closest(".li") ? $("ic-ban") : null);
+  const img = t.closest(".card,.r,.li,.ups button")?.querySelector("img") || (t.closest("#modal") ? $("m-img") : null) || (t.closest(".slide") ? t.closest(".slide").querySelector("img") : null) || (t.closest("#sos") ? $("sos-ban") : null);
   if (img) lastImg = img;
   const fromSearch = !!t.closest("#search");
   if (fromSearch && (d.open || d.camp !== undefined)) $("search").classList.remove("on");
@@ -469,7 +477,7 @@ function buildIndex(){
   MENUS.filter(m => !m.out).forEach(m => IDX.push({g:"Kampanyalar", n:m.n, d:m.inc, img:m.img, pr:fmt(m.p), a:`data-camp="${m.id}"`}));
   GROUPS.forEach(g => g.items.filter(x => live(x) && !x.out).forEach(it => { const p = P[it.id]; IDX.push({g:"Pizzalar", n:p.n, d:p.d, img:p.img, pr:Math.min(...p.opts.map(o => o.p)) + " ₺'den", a:`data-open="${p.id}"`}) }));
   [["Aparatifler", APAR], ["Tatlılar", TATLI]].forEach(([gname, arr]) => arr.filter(a => !a.out).forEach(a => { const p = P[a.id]; IDX.push({g:gname, n:p.n, d:p.d, img:p.img, pr:(p.opts ? Math.min(...p.opts.map(o => o.p)) + " ₺'den" : fmt(p.price)), a:p.opts ? `data-open="${p.id}"` : `data-direct="${p.id}"`}) }));
-  DRINKS.forEach(d => DRS.forEach((z, i) => { if (z.p > 0 && zst(d, i) === "on") IDX.push({g:"İçecekler", n:d.n, d:z.l, img:d.img || "kola", pr:z.p + " ₺", a:`data-drink="${esc(d.n)}|${esc(z.l)}|${z.p}" data-im="${esc(d.img || "kola")}"`}) }));
+  DRINKS.forEach(d => DRS.forEach((z, i) => { if (z.p > 0 && zst(d, i) === "on") IDX.push({g:"İçecekler", n:d.n, d:z.l, img:zim(d, i), pr:z.p + " ₺", a:`data-drink="${esc(d.n)}|${esc(z.l)}|${z.p}" data-im="${esc(zim(d, i))}"`}) }));
   OTHERS.filter(o => !o.out).forEach(o => IDX.push({g:"İçecekler", n:o.n, d:"", img:o.img || "ice-tea", pr:fmt(o.p), a:`data-drink="${esc(o.n)}||${o.p}" data-im="${esc(o.img || "ice-tea")}"`}));
   SAUCE_OK.forEach(s => IDX.push({g:"Soslar", n:s.n, d:"", img:"soslar", pr:fmt(s.p), a:`data-drink="${esc(s.n)}||${s.p}" data-im="soslar"`}));
   IDX.forEach(x => x.k = norm(x.n + " " + x.d + " " + x.g));

@@ -397,22 +397,23 @@ html.dark .checker{background:repeating-conic-gradient(#D62329 0 25%,#241c17 0 5
 .pill:hover{background:var(--red);color:#fff}
 .pill:active{transform:scale(.95)}
 .pill.ok{background:var(--green);color:#fff}
-#l-icecek{display:grid;gap:14px;align-content:start}
-.list.dl{padding:4px 18px 6px}
-.lh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:14px 0 10px;border-bottom:2px solid var(--ink)}
-.lh h3{font-size:24px}
-.lh span{font-size:13.5px;font-weight:700;color:var(--muted)}
-.lh+.li{border-top:0}
-html.dark .lh{border-bottom-color:var(--line)}
+/* içecek kartları: telefonda 2, tablette 3, masaüstünde 5 sütun */
+.grid.dg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid.dg .card{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.grid.dg .card .im{aspect-ratio:1/1;background:#fff}
+.grid.dg .card .bd{padding:12px 12px 14px;gap:10px}
+.grid.dg .card h3{font-size:19px;line-height:1.05;overflow-wrap:anywhere}
+.grid.dg .card .ft{padding-top:0;gap:8px}
+.grid.dg .card .price{font-size:24px}
+.grid.dg .card .add{min-height:38px;padding:0 15px}
+.grid.dg .card .only{padding:6px 9px;font-size:12px}
+.grid.dg .badge{left:8px;top:8px;font-size:13px;padding:3px 8px 2px}
+@media(min-width:640px){.grid.dg{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid.dg .card h3{font-size:21px}}
+@media(min-width:1000px){.grid.dg{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media(min-width:1240px){.grid.dg{grid-template-columns:repeat(5,minmax(0,1fr))}.grid.dg .card h3{font-size:22px}.grid.dg .card .price{font-size:26px}}
 @media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.banner{min-height:100%}}
 </style>
-<section class="sec" id="icecek"><div class="wrap">
-  <div class="sec-h"><div><h2>İçecekler</h2><p id="ic-sub"></p></div></div>
-  <div class="split">
-    <div class="banner"><img id="ic-ban" src="img/kola-k.jpg" alt="Buzlu soğuk içecek" loading="lazy" width="600" height="600"></div>
-    <div id="l-icecek"></div>
-  </div>
-</div></section>
+<section class="sec" id="icecek"><div class="wrap"></div></section>
 <section class="sec" id="sos"><div class="wrap">
   <div class="sec-h"><div><h2>Soslar</h2></div></div>
   <div class="split">

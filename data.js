@@ -28,6 +28,8 @@ window.DEFAULT_DATA = {
     "menusNote": "Kampanyalarımız cazip ve klasik tekerler için geçerlidir.",
     "aparatifNote": "Pizzanın yanına çıtır eşlikçiler.",
     "tatliNote": "Yemeğin üstüne tatlı bir kapanış.",
+    "icecekNote": "Pizzanın yanına soğuk içecekler.",
+    "drinkTag": true,
     "about": "Cazip, klasik ve gurme tekerler; kampanyalı menüler, aparatifler ve soğuk içecekler. Siparişini sitemizden WhatsApp'a gönder.",
     "info": "Fırsat Teker kampanyamız salon ve gel-al siparişlerinde geçerlidir. Teker menülerimiz cazip ve klasik tekerler için geçerlidir. Boylar: Medium 26 cm, Large 32 cm, Jumbo 38 cm. Görseller temsilidir.",
     "banners": {"firsat": "hero", "menus": "sucuklu-tepsi", "aparatif": "citir-mix", "tatli": "sufle", "icecek": "kola", "sos": "soslar"}
