@@ -27,9 +27,10 @@ window.DEFAULT_DATA = {
     "menusTitle": "Teker menüler",
     "menusNote": "Kampanyalarımız cazip ve klasik tekerler için geçerlidir.",
     "aparatifNote": "Pizzanın yanına çıtır eşlikçiler.",
+    "tatliNote": "Yemeğin üstüne tatlı bir kapanış.",
     "about": "Cazip, klasik ve gurme tekerler; kampanyalı menüler, aparatifler ve soğuk içecekler. Siparişini sitemizden WhatsApp'a gönder.",
     "info": "Fırsat Teker kampanyamız salon ve gel-al siparişlerinde geçerlidir. Teker menülerimiz cazip ve klasik tekerler için geçerlidir. Boylar: Medium 26 cm, Large 32 cm, Jumbo 38 cm. Görseller temsilidir.",
-    "banners": {"firsat": "hero", "menus": "sucuklu-tepsi", "aparatif": "citir-mix", "icecek": "kola", "sos": "soslar"}
+    "banners": {"firsat": "hero", "menus": "sucuklu-tepsi", "aparatif": "citir-mix", "tatli": "sufle", "icecek": "kola", "sos": "soslar"}
   },
   "sizes": {"M": {"l": "Medium", "s": "26 cm"}, "L": {"l": "Large", "s": "32 cm"}, "J": {"l": "Jumbo", "s": "38 cm"}},
   "slides": [
@@ -90,6 +91,7 @@ window.DEFAULT_DATA = {
     {"id": "a3", "on": true, "out": false, "n": "Çıtır Tavuk", "d": "Çıtır kaplamalı tavuk parçaları", "p": 0, "o": [{"l": "3'lü", "p": 120}, {"l": "6'lı", "p": 210}, {"l": "9'lu", "p": 290}], "img": "citir-tavuk"},
     {"id": "a4", "on": true, "out": false, "n": "Nugget", "d": "Altın sarısı tavuk nugget", "p": 0, "o": [{"l": "3'lü", "p": 90}, {"l": "6'lı", "p": 140}, {"l": "9'lu", "p": 170}], "img": "nugget"}
   ],
+  "tatli": [],
   "drinkSizes": [{"l": "Kutu 33 cl", "s": "Kutu", "p": 75}, {"l": "Şişe 1 L", "s": "1 L", "p": 100}],
   "drinks": [
     {"id": "d1", "on": true, "out": false, "n": "Pepsi", "img": "kola"},

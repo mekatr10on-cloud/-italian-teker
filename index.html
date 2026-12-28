@@ -303,6 +303,7 @@ button.wa:disabled,.btn:disabled{opacity:.55;cursor:not-allowed;filter:grayscale
     <a href="#klasik"><span class="ph"><img src="img/kesim-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Klasik</span></a>
     <a href="#gurme"><span class="ph"><img src="img/tavuklu-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Gurme</span></a>
     <a href="#aparatif"><span class="ph"><img src="img/sogan-halkasi-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Aparatifler</span></a>
+    <a href="#tatli" hidden><span class="ph"><img src="img/sufle-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Tatlılar</span></a>
     <a href="#icecek"><span class="ph"><img src="img/kola-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>İçecekler</span></a>
     <a href="#sos"><span class="ph"><img src="img/soslar-k.jpg" alt="" loading="lazy" width="600" height="600"></span><span>Soslar</span></a>
   </div></div>
@@ -375,6 +376,7 @@ html.dark .checker{background:repeating-conic-gradient(#D62329 0 25%,#241c17 0 5
 <section class="sec" id="kampanyalar"><div class="wrap"></div></section>
 <div id="pizzalar"></div>
 <section class="sec" id="aparatif"><div class="wrap"></div></section>
+<section class="sec" id="tatli" hidden><div class="wrap"></div></section>
 
 <!-- İçecekler + soslar -->
 <style>
@@ -395,13 +397,20 @@ html.dark .checker{background:repeating-conic-gradient(#D62329 0 25%,#241c17 0 5
 .pill:hover{background:var(--red);color:#fff}
 .pill:active{transform:scale(.95)}
 .pill.ok{background:var(--green);color:#fff}
+#l-icecek{display:grid;gap:14px;align-content:start}
+.list.dl{padding:4px 18px 6px}
+.lh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:14px 0 10px;border-bottom:2px solid var(--ink)}
+.lh h3{font-size:24px}
+.lh span{font-size:13.5px;font-weight:700;color:var(--muted)}
+.lh+.li{border-top:0}
+html.dark .lh{border-bottom-color:var(--line)}
 @media(min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.banner{min-height:100%}}
 </style>
 <section class="sec" id="icecek"><div class="wrap">
   <div class="sec-h"><div><h2>İçecekler</h2><p id="ic-sub"></p></div></div>
   <div class="split">
     <div class="banner"><img id="ic-ban" src="img/kola-k.jpg" alt="Buzlu soğuk içecek" loading="lazy" width="600" height="600"></div>
-    <div class="list" id="l-icecek"></div>
+    <div id="l-icecek"></div>
   </div>
 </div></section>
 <section class="sec" id="sos"><div class="wrap">
@@ -447,7 +456,7 @@ html.dark .checker{background:repeating-conic-gradient(#D62329 0 25%,#241c17 0 5
   <div class="wrap">
     <div class="top">
       <div><a class="logo" href="#top"><svg aria-hidden="true"><use href="#i-mark"/></svg><span><b>ITALIAN TEKERİ</b><small><i></i><i></i><i></i></small></span></a><p id="ft-about"></p></div>
-      <div><h3>Menü</h3><ul><li><a href="#kampanyalar">Teker menüler</a></li><li><a href="#cazip">Cazip tekerler</a></li><li><a href="#klasik">Klasik tekerler</a></li><li><a href="#gurme">Gurme tekerler</a></li><li><a href="#aparatif">Aparatifler</a></li><li><a href="#icecek">İçecekler</a></li></ul></div>
+      <div><h3>Menü</h3><ul><li><a href="#kampanyalar">Teker menüler</a></li><li><a href="#cazip">Cazip tekerler</a></li><li><a href="#klasik">Klasik tekerler</a></li><li><a href="#gurme">Gurme tekerler</a></li><li><a href="#aparatif">Aparatifler</a></li><li><a href="#tatli">Tatlılar</a></li><li><a href="#icecek">İçecekler</a></li></ul></div>
       <div><h3>İletişim</h3><ul id="ft-contact"></ul></div>
       <div><h3>Bilgi</h3><p class="note" id="ft-info" style="margin-top:0"></p></div>
     </div>

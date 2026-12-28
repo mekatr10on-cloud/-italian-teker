@@ -55,14 +55,18 @@ GROUPS.forEach(g => g.items.filter(live).forEach(it => {
 }));
 const FIRSAT = (D.firsat || []).filter(live);
 FIRSAT.forEach(f => P[f.id] = {id:f.id, kind:"side", n:f.n, d:f.d, img:f.img, price:+f.p, opts:null, badge:f.tag, out:!!f.out, firsat:true});
+const sideOk = a => { const o = (a.o || []).filter(x => x && x.l && x.p > 0); return o.length > 0 || +a.p > 0 };
 const APAR = (D.aparatif || []).filter(live);
-APAR.forEach(a => {
+const TATLI = (D.tatli || []).filter(a => live(a) && a.n && sideOk(a));
+APAR.concat(TATLI).forEach(a => {
   const o = (a.o || []).filter(x => x && x.l && x.p > 0);
   P[a.id] = {id:a.id, kind:"side", n:a.n, d:a.d, img:a.img, price:+a.p, out:!!a.out, opts:o.length ? o.map(x => ({k:x.l, l:x.l, s:"", p:+x.p})) : null, def:o.length ? o[0].l : null};
 });
 const MENUS = (D.menus || []).filter(live);
 const MBY = {}; MENUS.forEach(m => MBY[m.id] = m);
 const DRINKS = (D.drinks || []).filter(live);
+/* boy başına durum: "on" satışta, "out" tükendi, "off" bu boyda satılmıyor */
+const zst = (d, i) => d.out ? "out" : (d.zs && d.zs[i]) || "on";
 const OTHERS = (D.others || []).filter(live);
 const SAUCES = (D.sauces || []).filter(live);
 const SAUCE_OK = SAUCES.filter(s => !s.out);
@@ -130,21 +134,29 @@ function render(){
   /* aparatif */
   $("aparatif").hidden = !APAR.length;
   $("aparatif").querySelector(".wrap").innerHTML = APAR.length ? bnr(B.aparatif || "citir-mix", "Aparatifler", S.aparatifNote) + `<div class="grid">${APAR.map(a => sideCard(P[a.id])).join("")}</div>` : "";
-  /* içecek */
-  const ds = DRS.filter(x => x && x.p > 0);
-  $("ic-sub").textContent = ds.map(x => `${x.l} ${x.p} ₺`).join(", ") + (ds.length ? "." : "");
+  /* tatlı */
+  $("tatli").hidden = !TATLI.length;
+  $("tatli").querySelector(".wrap").innerHTML = TATLI.length ? bnr(B.tatli || "sufle", S.tatliTitle || "Tatlılar", S.tatliNote) + `<div class="grid">${TATLI.map(a => sideCard(P[a.id])).join("")}</div>` : "";
+  /* içecek: kutu, şişe ve diğerleri ayrı listelerde */
+  const ds = DRS.map((z, i) => ({...z, i})).filter(z => z && z.p > 0);
+  $("ic-sub").textContent = ds.length ? ds.map(x => x.s).join(" ve ") + " seçenekleriyle soğuk içecekler." : "";
   $("ic-ban").src = K(B.icecek || "kola");
-  $("l-icecek").innerHTML = DRINKS.map(d => `<div class="li${d.out ? " is-out" : ""}"><b>${esc(d.n)}</b><span class="op">${d.out ? `<span class="pill off">Tükendi</span>` : ds.map(z => `<button class="pill" type="button" data-drink="${esc(d.n)}|${esc(z.l)}|${z.p}" data-im="${esc(d.img || "kola")}">${esc(z.s)} <strong>${z.p} ₺</strong></button>`).join("")}</span></div>`).join("")
-    + OTHERS.map(o => `<div class="li${o.out ? " is-out" : ""}"><b>${esc(o.n)}</b><span class="op">${o.out ? `<span class="pill off">Tükendi</span>` : `<button class="pill" type="button" data-drink="${esc(o.n)}||${o.p}" data-im="${esc(o.img || "ice-tea")}">Ekle <strong>${o.p} ₺</strong></button>`}</span></div>`).join("");
-  $("icecek").hidden = !(DRINKS.length || OTHERS.length);
+  const pillOut = `<span class="pill off">Tükendi</span>`;
+  const block = (title, meta, rows) => rows ? `<div class="list dl"><div class="lh"><h3>${esc(title)}</h3>${meta ? `<span>${esc(meta)}</span>` : ""}</div>${rows}</div>` : "";
+  $("l-icecek").innerHTML = ds.map(z => block(`${z.s} içecekler`, `${z.l} · ${z.p} ₺`, DRINKS.filter(d => zst(d, z.i) !== "off").map(d => { const out = zst(d, z.i) === "out";
+      return `<div class="li${out ? " is-out" : ""}"><b>${esc(d.n)}</b><span class="op">${out ? pillOut : `<button class="pill" type="button" data-drink="${esc(d.n)}|${esc(z.l)}|${z.p}" data-im="${esc(d.img || "kola")}" aria-label="${esc(d.n)} ${esc(z.l)} ekle, ${z.p} TL">Ekle <strong>${z.p} ₺</strong></button>`}</span></div>` }).join(""))).join("")
+    + block("Diğer içecekler", "", OTHERS.map(o => `<div class="li${o.out ? " is-out" : ""}"><b>${esc(o.n)}</b><span class="op">${o.out ? pillOut : `<button class="pill" type="button" data-drink="${esc(o.n)}||${o.p}" data-im="${esc(o.img || "ice-tea")}" aria-label="${esc(o.n)} ekle, ${o.p} TL">Ekle <strong>${o.p} ₺</strong></button>`}</span></div>`).join(""));
+  const icOk = !!$("l-icecek").innerHTML;
+  $("icecek").hidden = !icOk;
   /* sos */
   $("sos-ban").src = K(B.sos || "soslar");
   $("l-sos").innerHTML = SAUCES.map(s => `<div class="li${s.out ? " is-out" : ""}"><b>${esc(s.n)}</b><span class="op">${s.out ? `<span class="pill off">Tükendi</span>` : `<button class="pill" type="button" data-drink="${esc(s.n)}||${s.p}" data-im="soslar">Ekle <strong>${s.p} ₺</strong></button>`}</span></div>`).join("");
   $("sos").hidden = !SAUCES.length;
   /* sekmeler ve kategoriler */
-  const secs = [["kampanyalar", "Kampanyalar", !!k]].concat(GROUPS.filter(g => g.items.some(live)).map(g => [g.id, g.title.split(" ").map(w => w.replace(/^./, c => c.toLocaleUpperCase("tr"))).join(" "), true]), [["aparatif", "Aparatifler", APAR.length > 0], ["icecek", "İçecekler", !!(DRINKS.length || OTHERS.length)], ["sos", "Soslar", SAUCES.length > 0]]).filter(x => x[2]);
+  const secs = [["kampanyalar", "Kampanyalar", !!k]].concat(GROUPS.filter(g => g.items.some(live)).map(g => [g.id, g.title.split(" ").map(w => w.replace(/^./, c => c.toLocaleUpperCase("tr"))).join(" "), true]), [["aparatif", "Aparatifler", APAR.length > 0], ["tatli", "Tatlılar", TATLI.length > 0], ["icecek", "İçecekler", icOk], ["sos", "Soslar", SAUCES.length > 0]]).filter(x => x[2]);
   $("tabs").innerHTML = secs.map(([id, t]) => `<a href="#${id}" data-t="${id}">${esc(t)}</a>`).join("");
   document.querySelectorAll(".cats a").forEach(a => { const id = a.getAttribute("href").slice(1); a.hidden = !document.getElementById(id) || document.getElementById(id).hidden });
+  document.querySelectorAll('.foot li a[href^="#"]').forEach(a => { const el = document.getElementById(a.getAttribute("href").slice(1)); if (el && el.tagName === "SECTION") a.parentNode.hidden = el.hidden });
 }
 
 /* ===== afiş ===== */
@@ -196,14 +208,16 @@ function openCamp(id){
   const pz = m.pz || [];
   const gs = GROUPS.filter(g => g.inMenus !== false);
   const pizzaSel = (s, j) => `<div class="grp"><h4>${pz.length > 1 ? (j + 1) + ". pizza" : "Pizzanız"} · ${SZ[s] ? SZ[s][0] + " boy " + SZ[s][1] : ""} <small>Zorunlu</small></h4><select class="sel" name="pz${j}" aria-label="${j + 1}. pizza seçimi"><option value="">Pizza seçin</option>${gs.map(g => `<optgroup label="${esc(g.title)}">${g.items.filter(x => live(x) && !x.out).map(x => `<option>${esc(x.n)}</option>`).join("")}</optgroup>`).join("")}</select></div>`;
-  const dz = drSize(m.dr);
-  const drinkSel = dz ? `<div class="grp"><h4>İçecek · ${esc(dz.l)} <small>Zorunlu</small></h4><select class="sel" name="dr">${DRINKS.filter(d => !d.out).map(d => `<option>${esc(d.n)}</option>`).join("")}</select></div>` : "";
+  const dz = drSize(m.dr), di = DRS.indexOf(dz);
+  const drOk = dz ? DRINKS.filter(d => zst(d, di) === "on") : [];
+  const drinkSel = dz ? `<div class="grp"><h4>İçecek · ${esc(dz.l)} <small>Zorunlu</small></h4>${drOk.length ? `<select class="sel" name="dr">${drOk.map(d => `<option>${esc(d.n)}</option>`).join("")}</select>` : `<p class="warn">Bu boyda içecek şu an kalmadı, içeceğinizi sipariş notuna yazabilirsiniz.</p>`}</div>` : "";
   openModal(pz.map(pizzaSel).join("") + drinkSel, {title:m.n, desc:m.inc, img:m.img, btn:() => m.p, onAdd:q => {
     const det = []; let bad = null;
     pz.forEach((s, j) => { const el = document.querySelector(`#m-opts select[name="pz${j}"]`); el.classList.toggle("err", !el.value); if (!el.value && !bad) bad = el; else if (el.value) det.push(`${pz.length > 1 ? (j + 1) + ". pizza" : "Pizza"}: ${el.value} (${SZ[s] ? SZ[s][0].toLocaleLowerCase("tr") + " boy" : ""})`) });
     if (bad){ bad.focus(); return false }
     if (/patates/i.test(m.inc)) det.push("Patates"); if (m.x) det.push(m.x);
-    if (dz) det.push(`İçecek: ${document.querySelector('#m-opts select[name="dr"]').value} (${dz.s})`);
+    const drEl = document.querySelector('#m-opts select[name="dr"]');
+    if (dz && drEl) det.push(`İçecek: ${drEl.value} (${dz.s})`);
     add({n:m.n, d:det, p:m.p, img:m.img}, q);
   }});
 }
@@ -252,6 +266,7 @@ let step = "cart", busy = false;
 function ups(){
   const u = [];
   const ay = OTHERS.find(o => !o.out); if (ay) u.push({n:ay.n, d:[], p:+ay.p, img:ay.img || "ice-tea"});
+  const tt = TATLI.find(a => !a.out); if (tt){ const o = (tt.o || []).filter(x => x.p > 0); u.push(o.length ? {n:tt.n, d:[o[0].l], p:+o[0].p, img:tt.img} : {n:tt.n, d:[], p:+tt.p, img:tt.img}) }
   APAR.filter(a => !a.out).forEach(a => { const o = (a.o || []).filter(x => x.p > 0); u.push(o.length ? {n:a.n, d:[o[0].l], p:+o[0].p, img:a.img} : {n:a.n, d:[], p:+a.p, img:a.img}) });
   if (SAUCE_OK[0]) u.push({n:SAUCE_OK[0].n, d:[], p:+SAUCE_OK[0].p, img:"soslar"});
   return u.filter(x => x.p > 0);
@@ -453,8 +468,8 @@ function buildIndex(){
   if (S.firsatOnline === true) FIRSAT.filter(f => !f.out).forEach(f => IDX.push({g:"Kampanyalar", n:f.n, d:f.d, img:f.img, pr:fmt(f.p), a:`data-direct="${f.id}"`}));
   MENUS.filter(m => !m.out).forEach(m => IDX.push({g:"Kampanyalar", n:m.n, d:m.inc, img:m.img, pr:fmt(m.p), a:`data-camp="${m.id}"`}));
   GROUPS.forEach(g => g.items.filter(x => live(x) && !x.out).forEach(it => { const p = P[it.id]; IDX.push({g:"Pizzalar", n:p.n, d:p.d, img:p.img, pr:Math.min(...p.opts.map(o => o.p)) + " ₺'den", a:`data-open="${p.id}"`}) }));
-  APAR.filter(a => !a.out).forEach(a => { const p = P[a.id]; IDX.push({g:"Aparatifler", n:p.n, d:p.d, img:p.img, pr:(p.opts ? Math.min(...p.opts.map(o => o.p)) + " ₺'den" : fmt(p.price)), a:p.opts ? `data-open="${p.id}"` : `data-direct="${p.id}"`}) });
-  DRINKS.filter(d => !d.out).forEach(d => DRS.filter(z => z.p > 0).forEach(z => IDX.push({g:"İçecekler", n:d.n, d:z.l, img:d.img || "kola", pr:z.p + " ₺", a:`data-drink="${esc(d.n)}|${esc(z.l)}|${z.p}" data-im="${esc(d.img || "kola")}"`})));
+  [["Aparatifler", APAR], ["Tatlılar", TATLI]].forEach(([gname, arr]) => arr.filter(a => !a.out).forEach(a => { const p = P[a.id]; IDX.push({g:gname, n:p.n, d:p.d, img:p.img, pr:(p.opts ? Math.min(...p.opts.map(o => o.p)) + " ₺'den" : fmt(p.price)), a:p.opts ? `data-open="${p.id}"` : `data-direct="${p.id}"`}) }));
+  DRINKS.forEach(d => DRS.forEach((z, i) => { if (z.p > 0 && zst(d, i) === "on") IDX.push({g:"İçecekler", n:d.n, d:z.l, img:d.img || "kola", pr:z.p + " ₺", a:`data-drink="${esc(d.n)}|${esc(z.l)}|${z.p}" data-im="${esc(d.img || "kola")}"`}) }));
   OTHERS.filter(o => !o.out).forEach(o => IDX.push({g:"İçecekler", n:o.n, d:"", img:o.img || "ice-tea", pr:fmt(o.p), a:`data-drink="${esc(o.n)}||${o.p}" data-im="${esc(o.img || "ice-tea")}"`}));
   SAUCE_OK.forEach(s => IDX.push({g:"Soslar", n:s.n, d:"", img:"soslar", pr:fmt(s.p), a:`data-drink="${esc(s.n)}||${s.p}" data-im="soslar"`}));
   IDX.forEach(x => x.k = norm(x.n + " " + x.d + " " + x.g));

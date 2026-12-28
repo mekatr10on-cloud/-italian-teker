@@ -190,7 +190,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const uid = p => p + Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 5);
 const isUrl = s => /^(\/|https?:|data:)/.test(s || "");
 const K = n => !n ? "/img/hero-k.jpg" : isUrl(n) ? (/^\/u\//.test(n) ? n + "-k" : n) : `/img/${n}-k.jpg`;
-const BUILTIN = ["hero","karisik","sucuklu","sucuklu-tepsi","kesim","yakin","dilim","tire-roka","roka","peynirli","vejetaryen","mantarli","sosisli","tavuklu","patates","sogan-halkasi","citir-mix","citir-tavuk","nugget","soslar","kola","ice-tea"];
+const BUILTIN = ["hero","karisik","sucuklu","sucuklu-tepsi","kesim","yakin","dilim","tire-roka","roka","peynirli","vejetaryen","mantarli","sosisli","tavuklu","patates","sogan-halkasi","citir-mix","citir-tavuk","nugget","soslar","kola","ice-tea","sufle","tiramisu","cheesecake","magnolia"];
 const STL = {yeni:"Yeni", hazirlaniyor:"Hazırlanıyor", yolda:"Yolda / Hazır", tamam:"Tamamlandı", iptal:"İptal"};
 let TOKEN = localStorage.getItem("it_admin") || "";
 let DATA = null, BASE = "", REV = 0, TAB = localStorage.getItem("it_tab") || "ord";
@@ -238,8 +238,8 @@ function loginView(msg){
 }
 async function loadData(){
   const j = await api("/api/data");
-  DATA = j.data || clone(window.DEFAULT_DATA); REV = j.rev || 0; BASE = JSON.stringify(DATA);
-  fixData();
+  DATA = j.data || clone(window.DEFAULT_DATA); REV = j.rev || 0;
+  fixData(); BASE = JSON.stringify(DATA);
 }
 function fixData(){
   const d = DATA, def = window.DEFAULT_DATA;
@@ -379,7 +379,9 @@ function menuView(m){
       + list("groups." + gi + ".items", g.items, x => x.d, () => "") + `<button class="add" type="button" data-new="groups.${gi}.items">+ Pizza ekle</button><button class="btn sm" type="button" data-grp="${gi}" style="margin-top:10px">Grup ayarları (başlık, görsel)</button>`);
   });
   h += sec("aparatif", "Aparatifler", d.aparatif.length + " ürün", list("aparatif", d.aparatif, x => x.d, minP) + `<button class="add" type="button" data-new="aparatif">+ Aparatif ekle</button>`);
-  h += sec("drinks", "İçecekler", d.drinks.length + " çeşit", `<div class="pr3" style="grid-template-columns:1fr 1fr">${d.drinkSizes.map((z, i) => `<div><label>${esc(z.l)} fiyatı</label><input type="number" inputmode="numeric" min="0" step="5" value="${z.p}" data-ds="${i}"></div>`).join("")}</div>` + list("drinks", d.drinks, () => "Kutu ve 1 L", () => "") + `<button class="add" type="button" data-new="drinks">+ İçecek ekle</button>`);
+  h += sec("tatli", "Tatlılar", d.tatli.length ? d.tatli.length + " ürün" : "Boş", (d.tatli.length ? "" : `<p class="hint">Tatlı ekleyince sitede "Tatlılar" bölümü kendiliğinden açılır. Hazır görsellerde sufle, tiramisu, cheesecake ve magnolia fotoğrafları var.</p>`) + list("tatli", d.tatli, x => x.d, minP) + `<button class="add" type="button" data-new="tatli">+ Tatlı ekle</button>`);
+  const zsTxt = x => d.drinkSizes.map((z, i) => { const st = x.out ? "out" : (x.zs && x.zs[i]) || "on"; return st === "off" ? "" : z.s + (st === "out" ? " (tükendi)" : "") }).filter(Boolean).join(" · ") || "Hiçbir boyda satılmıyor";
+  h += sec("drinks", "İçecekler (kutu ve 1 L)", d.drinks.length + " çeşit", `<p class="hint">Sitede kutu ve 1 L içecekler ayrı listelerde görünür. Bir içeceğe dokunarak hangi boyda satıldığını ya da tükendiğini seçebilirsiniz.</p><div class="pr3" style="grid-template-columns:1fr 1fr">${d.drinkSizes.map((z, i) => `<div><label>${esc(z.l)} fiyatı</label><input type="number" inputmode="numeric" min="0" step="5" value="${z.p}" data-ds="${i}"></div>`).join("")}</div>` + list("drinks", d.drinks, zsTxt, () => "") + `<button class="add" type="button" data-new="drinks">+ İçecek ekle</button>`);
   h += sec("others", "Ayran, soda, su", d.others.length + " ürün", list("others", d.others, () => "", x => fmt(x.p)) + `<button class="add" type="button" data-new="others">+ Ürün ekle</button>`);
   h += sec("sauces", "Soslar", d.sauces.length + " sos", list("sauces", d.sauces, () => "", x => fmt(x.p), {noimg:1}) + `<button class="add" type="button" data-new="sauces">+ Sos ekle</button>`);
   m.innerHTML = h;
@@ -420,7 +422,8 @@ function schema(path, x){
   if (top === "menus") return F.text("n", "Menü adı", x.n) + F.num("p", "Fiyat (₺)", x.p) + F.area("inc", "İçerik (kartta görünen)", x.inc, "Örn. Medium boy pizza + patates + kutu içecek") + pzEditor(x) + F.sel("dr", "Menüdeki içecek", x.dr || "", [["", "İçecek yok"], ["k", DATA.drinkSizes[0]?.l || "Kutu"], ["s", DATA.drinkSizes[1]?.l || "1 L"]]) + F.text("x", "Ekstra (siparişe yazılır)", x.x, "Örn. 4 soğan halkası") + `<div class="g2">${F.text("tag", "Köşe etiketi", x.tag, "2 pizza")}<div class="f"><span class="lb">&nbsp;</span>${F.sw("big", "Etiket büyük olsun", !!x.big)}</div></div>` + F.img("img", "Fotoğraf", x.img) + vis(x);
   if (top === "groups") return F.text("n", "Pizza adı", x.n) + F.area("d", "Malzemeler", x.d) + F.text("badge", "Rozet (isteğe bağlı)", x.badge, "Acılı, Etsiz, Yeni…") + F.img("img", "Fotoğraf", x.img) + vis(x);
   if (top === "aparatif") return F.text("n", "Ad", x.n) + F.text("d", "Açıklama", x.d) + F.num("p", "Fiyat (₺)", x.p, "Porsiyon seçenekleri varsa bu fiyat kullanılmaz.") + optEditor(x) + F.img("img", "Fotoğraf", x.img) + vis(x);
-  if (top === "drinks") return F.text("n", "İçecek adı", x.n) + `<p class="hint">Fiyatlar içecekler bölümündeki kutu / 1 L fiyatlarından gelir.</p>` + F.img("img", "Fotoğraf (sepette görünür)", x.img) + vis(x);
+  if (top === "tatli") return F.text("n", "Tatlı adı", x.n) + F.text("d", "Açıklama", x.d, "Örn. Sıcak servis, top dondurmayla") + F.num("p", "Fiyat (₺)", x.p, "Porsiyon seçenekleri varsa bu fiyat kullanılmaz.") + optEditor(x) + F.img("img", "Fotoğraf", x.img) + vis(x);
+  if (top === "drinks") return F.text("n", "İçecek adı", x.n) + DATA.drinkSizes.map((z, i) => F.sel("zs" + i, z.l, (x.zs && x.zs[i]) || "on", [["on", "Satışta"], ["out", "Tükendi"], ["off", "Bu boyda satılmıyor (listede görünmez)"]])).join("") + `<p class="hint">Fiyatlar içecekler bölümündeki kutu / 1 L fiyatlarından gelir.</p>` + F.img("img", "Fotoğraf (sepette görünür)", x.img) + vis(x);
   if (top === "others") return F.text("n", "Ad", x.n) + F.num("p", "Fiyat (₺)", x.p) + F.img("img", "Fotoğraf (sepette görünür)", x.img) + vis(x);
   if (top === "sauces") return F.text("n", "Sos adı", x.n) + F.num("p", "Fiyat (₺)", x.p) + vis(x);
   if (top === "slides") return slideSchema(x);
@@ -437,7 +440,8 @@ function optEditor(x){
 const opRow = (o, i) => `<div class="opr"><input type="text" value="${esc(o.l)}" placeholder="3'lü" data-opl="${i}"><input type="number" inputmode="numeric" min="0" step="5" value="${o.p || ""}" placeholder="₺" data-opp="${i}"><button class="ib" type="button" data-oprm="${i}" aria-label="Kaldır"><svg class="ico"><use href="#i-x"/></svg></button></div>`;
 function readExtra(top, o){
   if (top === "menus") o.pz = [...$("sh-b").querySelectorAll("[data-pz]")].map(s => s.value);
-  if (top === "aparatif") o.o = [...$("sh-b").querySelectorAll("[data-opl]")].map((el, i) => ({l:el.value.trim(), p:Math.max(0, Math.round(+$("sh-b").querySelector(`[data-opp="${i}"]`).value || 0))})).filter(z => z.l && z.p > 0);
+  if (top === "drinks"){ o.zs = DATA.drinkSizes.map((_, i) => o["zs" + i] || "on"); DATA.drinkSizes.forEach((_, i) => delete o["zs" + i]) }
+  if (top === "aparatif" || top === "tatli") o.o = [...$("sh-b").querySelectorAll("[data-opl]")].map((el, i) => ({l:el.value.trim(), p:Math.max(0, Math.round(+$("sh-b").querySelector(`[data-opp="${i}"]`).value || 0))})).filter(z => z.l && z.p > 0);
   if (top === "slides"){ o.price = o.price ? +o.price || o.price : ""; }
   return o;
 }
@@ -475,21 +479,22 @@ async function upload(file){
   const j = await api("/api/admin/img", {method:"POST", body:fd});
   return j.url;
 }
+const noPrice = (top, o) => { if ((top === "aparatif" || top === "tatli") && !(o.p > 0) && !(o.o || []).length){ toast("Fiyat girin ya da porsiyon seçeneği ekleyin.", 1); return true } return false };
 function editItem(path, i){
   const arr = at(path), x = arr[i], top = path.split(".")[0];
   openSheet(x.n || x.title || "Düzenle", schema(path, x), `<button class="btn" type="button" id="e-del" style="flex:0 0 auto;color:var(--red)">Sil</button><button class="btn red" type="button" id="e-ok">Tamam</button>`);
   wireSheet(top, x);
-  $("e-ok").onclick = () => { const o = readExtra(top, readForm(clone(x))); if (!o.n && top !== "slides"){ toast("Ad boş olamaz.", 1); return } arr[i] = o; closeSheet(); changed(); renderTab() };
+  $("e-ok").onclick = () => { const o = readExtra(top, readForm(clone(x))); if (!o.n && top !== "slides"){ toast("Ad boş olamaz.", 1); return } if (noPrice(top, o)) return; arr[i] = o; closeSheet(); changed(); renderTab() };
   $("e-del").onclick = () => { if (!confirm(`"${x.n || x.title || ""}" silinsin mi?`)) return; arr.splice(i, 1); closeSheet(); changed(); renderTab() };
 }
 function newItem(path){
   const top = path.split(".")[0];
-  const base = {firsat:{n:"", d:"", p:0, img:"hero", tag:""}, menus:{n:"", p:0, pz:["M"], dr:"k", x:"", inc:"", img:"kesim", tag:""}, groups:{n:"", d:"", img:"hero", badge:""}, aparatif:{n:"", d:"", p:0, o:[], img:"patates"}, drinks:{n:"", img:"kola"}, others:{n:"", p:0, img:"kola"}, sauces:{n:"", p:0}, slides:{style:"s1", tag:"", title:"", price:"", suffix:"", sub:"", img:"hero", btn:"link", label:"", menu:"", href:"#kampanyalar", btn2:false, big:false}}[top];
+  const base = {firsat:{n:"", d:"", p:0, img:"hero", tag:""}, menus:{n:"", p:0, pz:["M"], dr:"k", x:"", inc:"", img:"kesim", tag:""}, groups:{n:"", d:"", img:"hero", badge:""}, aparatif:{n:"", d:"", p:0, o:[], img:"patates"}, tatli:{n:"", d:"", p:0, o:[], img:"sufle"}, drinks:{n:"", img:"kola", zs:[]}, others:{n:"", p:0, img:"kola"}, sauces:{n:"", p:0}, slides:{style:"s1", tag:"", title:"", price:"", suffix:"", sub:"", img:"hero", btn:"link", label:"", menu:"", href:"#kampanyalar", btn2:false, big:false}}[top];
   const x = {id:uid(top[0]), on:true, ...(top === "slides" ? {} : {out:false}), ...clone(base)};
   openSheet("Yeni ekle", schema(path, x), `<button class="btn" type="button" id="e-no">Vazgeç</button><button class="btn red" type="button" id="e-ok">Ekle</button>`);
   wireSheet(top, x);
   $("e-no").onclick = closeSheet;
-  $("e-ok").onclick = () => { const o = readExtra(top, readForm(clone(x))); if (!o.n && !o.title){ toast("Ad boş olamaz.", 1); return } at(path).push(o); closeSheet(); changed(); renderTab(); toast("Eklendi. Yayınlamak için Kaydet'e basın.") };
+  $("e-ok").onclick = () => { const o = readExtra(top, readForm(clone(x))); if (!o.n && !o.title){ toast("Ad boş olamaz.", 1); return } if (noPrice(top, o)) return; at(path).push(o); closeSheet(); changed(); renderTab(); toast("Eklendi. Yayınlamak için Kaydet'e basın.") };
 }
 function editGroup(gi){
   const g = DATA.groups[gi];
@@ -500,12 +505,12 @@ function editGroup(gi){
 
 /* ================= afiş ================= */
 function slideSchema(x){
-  const targets = [["", "Seçin"]].concat(DATA.menus.map(m => [m.id, "Menü: " + m.n]), DATA.firsat.map(f => [f.id, "Fırsat: " + f.n]), DATA.aparatif.map(a => [a.id, "Aparatif: " + a.n]), ...DATA.groups.map(g => g.items.map(p => [p.id, "Pizza: " + p.n])));
+  const targets = [["", "Seçin"]].concat(DATA.menus.map(m => [m.id, "Menü: " + m.n]), DATA.firsat.map(f => [f.id, "Fırsat: " + f.n]), DATA.aparatif.map(a => [a.id, "Aparatif: " + a.n]), (DATA.tatli || []).map(a => [a.id, "Tatlı: " + a.n]), ...DATA.groups.map(g => g.items.map(p => [p.id, "Pizza: " + p.n])));
   return F.text("tag", "Üst etiket (sarı)", x.tag, "Fırsat Teker 1") + F.text("title", "Başlık", x.title) + `<div class="g2">${F.text("price", "Fiyat (₺)", x.price, "150")}${F.text("suffix", "Fiyat eki", x.suffix, "'DEN BAŞLAYAN")}</div>` + F.area("sub", "Açıklama", x.sub, "{tel} yazarsanız arama numarası görünür.") + F.img("img", "Görsel", x.img)
     + F.sel("style", "Arka plan", x.style, [["s1", "Koyu (fotoğraf)"], ["s2", "Kırmızı"], ["s3", "Siyah"]]) + F.sw("big", "Başlık büyük ve sarı olsun", !!x.big, "Örn. 38 CM + 38 CM")
     + F.sel("btn", "Buton", x.btn, [["call", "Ara (arama numarası)"], ["menu", "Ürünü sepete ekle / seç"], ["link", "Bölüme git"], ["none", "Buton yok"]])
     + F.sel("menu", "Buton hangi ürünü açsın? (Ürünü sepete ekle seçiliyse)", x.menu, targets)
-    + F.sel("href", "Hangi bölüme gitsin? (Bölüme git seçiliyse)", x.href || "#kampanyalar", [["#kampanyalar", "Kampanyalar"]].concat(DATA.groups.map(g => ["#" + g.id, g.title]), [["#aparatif", "Aparatifler"], ["#icecek", "İçecekler"], ["#sos", "Soslar"], ["#iletisim", "İletişim"]]))
+    + F.sel("href", "Hangi bölüme gitsin? (Bölüme git seçiliyse)", x.href || "#kampanyalar", [["#kampanyalar", "Kampanyalar"]].concat(DATA.groups.map(g => ["#" + g.id, g.title]), [["#aparatif", "Aparatifler"], ["#tatli", "Tatlılar"], ["#icecek", "İçecekler"], ["#sos", "Soslar"], ["#iletisim", "İletişim"]]))
     + F.text("label", "Buton yazısı", x.label, "Boş bırakılırsa otomatik") + F.sw("btn2", "Yanına \"Tüm kampanyalar\" butonu", !!x.btn2) + F.sw("on", "Afişte göster", x.on !== false);
 }
 function slidesView(m){
@@ -523,9 +528,9 @@ function setView(m){
   <div class="card"><h2>İşletme</h2>${t("name", "İşletme adı")}${t("whatsapp", "WhatsApp sipariş hattı", "905055831292", "Siparişler bu numaraya gider. Başında 90 ile, boşluksuz yazın.", "tel")}<div class="g2">${t("phone", "Arama numarası", "0232 503 01 30", "\"Ara\" butonları bu numarayı arar.", "tel")}${t("phone2", "İkinci numara", "", "", "tel")}</div>${t("address", "Adres")}${t("instagram", "Instagram kullanıcı adı", "italiantekeri")}</div>
   <div class="card"><h2>Çalışma saatleri</h2><div class="g2">${t("open", "Açılış", "12:00", "", "time")}${t("close", "Kapanış", "00:00", "", "time")}</div>${w("hoursLock", "Saat dışında sipariş alma", "Kapalıyken müşteri menüye bakabilir ama sipariş gönderemez.")}</div>
   <div class="card"><h2>Sipariş</h2>${w("ordering", "Online sipariş açık", "Kapatırsanız sitede uyarı çıkar, sipariş gönderilemez.")}${a("closedMsg", "Sipariş kapalıyken gösterilecek mesaj")}${w("delivery", "Paket servis")}${w("pickup", "Gel al")}${w("card", "Kapıda kredi kartı")}${t("minOrder", "Paket servis için en az tutar (₺)", "0", "0 yazarsanız sınır yoktur.", "number")}${w("firsatOnline", "Fırsat tekerler online sepete eklenebilsin", "Kapalıyken yalnızca salon ve gel-al için görünür.")}${t("firsatLabel", "Fırsat tekerlerde buton yerine yazı", "Salon ve gel-al")}</div>
-  <div class="card"><h2>Sitedeki yazılar</h2>${t("promo", "En üst kırmızı şerit")}${t("firsatTitle", "Fırsat bölümü başlığı")}${a("firsatNote", "Fırsat bölümü açıklaması", "{tel} yazdığınız yere arama numarası gelir.")}${t("menusTitle", "Menüler bölümü başlığı")}${a("menusNote", "Menüler bölümü açıklaması")}${t("aparatifNote", "Aparatifler açıklaması")}${a("about", "Alt bilgi: kısa tanıtım")}${a("info", "Alt bilgi: bilgi notu")}</div>
+  <div class="card"><h2>Sitedeki yazılar</h2>${t("promo", "En üst kırmızı şerit")}${t("firsatTitle", "Fırsat bölümü başlığı")}${a("firsatNote", "Fırsat bölümü açıklaması", "{tel} yazdığınız yere arama numarası gelir.")}${t("menusTitle", "Menüler bölümü başlığı")}${a("menusNote", "Menüler bölümü açıklaması")}${t("aparatifNote", "Aparatifler açıklaması")}${t("tatliNote", "Tatlılar açıklaması")}${a("about", "Alt bilgi: kısa tanıtım")}${a("info", "Alt bilgi: bilgi notu")}</div>
   <div class="card"><h2>Boylar</h2><div class="g3">${Object.keys(sz).map(k => `<div class="f"><label>${k} adı</label><input type="text" data-sz="${k}|l" value="${esc(sz[k].l)}"><input type="text" data-sz="${k}|s" value="${esc(sz[k].s)}" style="margin-top:6px"></div>`).join("")}</div></div>
-  <div class="card"><h2>Bölüm görselleri</h2>${bi("firsat", "Fırsat tekerler")}${bi("menus", "Teker menüler")}${bi("aparatif", "Aparatifler")}${bi("icecek", "İçecekler")}${bi("sos", "Soslar")}</div>
+  <div class="card"><h2>Bölüm görselleri</h2>${bi("firsat", "Fırsat tekerler")}${bi("menus", "Teker menüler")}${bi("aparatif", "Aparatifler")}${bi("tatli", "Tatlılar")}${bi("icecek", "İçecekler")}${bi("sos", "Soslar")}</div>
   <div class="card"><h2>Şifre değiştir</h2><div class="f"><label for="pw0">Mevcut şifre</label><input type="password" id="pw0" autocomplete="current-password"></div><div class="f"><label for="pw1">Yeni şifre</label><input type="password" id="pw1" autocomplete="new-password"><small>En az 6 karakter. Değiştirince diğer cihazlardaki oturumlar kapanır.</small></div><button class="btn dark" type="button" id="pw-go" style="margin-top:12px">Şifreyi değiştir</button></div>
   <div class="card"><h2>Yedek</h2><p class="hint">Menünün yedeğini indirip saklayabilir, gerekirse geri yükleyebilirsiniz.</p><div class="row"><button class="btn" type="button" id="bk-dl">Yedeği indir</button><label class="btn" style="cursor:pointer">Yedekten yükle<input type="file" accept="application/json,.json" id="bk-up" hidden></label><button class="btn" type="button" id="bk-def" style="color:var(--red)">İlk haline döndür</button></div></div>`;
   m.querySelectorAll("[data-s]").forEach(el => el[el.type === "checkbox" ? "onchange" : "oninput"] = () => { const k = el.dataset.s; s[k] = el.type === "checkbox" ? el.checked : el.type === "number" ? Math.max(0, Math.round(+el.value || 0)) : el.value; if (k === "whatsapp") s[k] = el.value.replace(/[^\d]/g, ""); changed() });
